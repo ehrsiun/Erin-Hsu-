@@ -80,10 +80,10 @@ home = head("Erin Hsu — visual experience designer",
             "Erin Hsu is a product designer studying Human-Computer Interaction, Design & Art at Carnegie Mellon University.",
             4353)
 home += nav(0)
-home += """<div class="hl" data-sweep="load" style="left:259px;top:101px;width:176px;height:26px"></div>
-<h1 class="ts-title over" data-top-after style="position:absolute;left:80px;top:60px;white-space:nowrap">Erin Hsu is hungry.</h1>
+home += """<div class="hl" data-sweep="load" style="left:259px;top:81px;width:176px;height:26px"></div>
+<h1 class="ts-title over" data-top-after style="position:absolute;left:80px;top:40px;white-space:nowrap">Erin Hsu is hungry.</h1>
 
-<aside style="position:absolute;left:0;top:93px;width:396px;height:4260px">
+<aside style="position:absolute;left:0;top:73px;width:396px;height:4280px">
   <!-- Figma "Frame 45": scrolls up with the page, then stays put once it reaches the top -->
   <div class="side-fixed" style="position:sticky;top:0;height:var(--vhd)">
     <div class="ts-body" style="position:absolute;left:80px;top:82px;width:308px">
@@ -124,10 +124,10 @@ home += foot(4353, raised=True, mobile=mobile.home())
 write("index.html", home)
 
 # ============================================================== ABOUT
-about = head("About — Erin Hsu", "So, why is Erin Hsu hungry?", 905)
+about = head("About — Erin Hsu", "So, why is Erin Hsu hungry?", 885)
 about += nav(1)
 about += f"""
-<div class="carousel" data-carousel aria-roledescription="carousel" aria-label="Photos of Erin" style="position:absolute;left:195px;top:160px;width:461px;height:643px">
+<div class="carousel" data-carousel aria-roledescription="carousel" aria-label="Photos of Erin" style="position:absolute;left:195px;top:140px;width:461px;height:643px">
   <div class="carousel-track">
     <figure class="carousel-slide"><div class="media" style="width:461px;height:607px"><img src="{I}about-erin.jpg" alt="Erin holding a knife, about to cut a cake she made"></div><figcaption class="ts-section-cat" style="margin-top:14px">Me holding a knife, about to cut a cake I made</figcaption></figure>
     <figure class="carousel-slide"><div class="media" style="width:461px;height:607px"><img src="{I}about-eating.jpg" alt="Erin biting into a bone at her birthday dinner" loading="lazy"></div><figcaption class="ts-section-cat" style="margin-top:14px">Proof of my hunger, from my 21st birthday dinner</figcaption></figure>
@@ -135,31 +135,31 @@ about += f"""
   </div>
 </div>
 
-<h1 class="ts-cs-head" data-top-after style="position:absolute;left:771px;top:160px;width:546px">So, why is Erin Hsu hungry?</h1>
-<div class="hl" data-sweep style="left:1055px;top:296px;width:262px;height:16px"></div>
-<div class="hl" data-sweep style="left:778px;top:328px;width:215px;height:16px"></div>
-<p class="over" style="position:absolute;left:771px;top:216px;width:546px;font-family:var(--sans);font-weight:300;font-size:24px;line-height:32px;letter-spacing:-0.01em;color:var(--ink)">I am a designer who leads with hunger. I see inefficiency &amp; incompetency in everything &amp; want it to be better. And then I think, what is stopping me from making that happen?</p>
-<p class="ts-body" style="position:absolute;left:771px;top:424px;width:546px">I use hunger as the primary way to describe myself because nothing else quite captures who I am so holistically. Yes, I am literally hungry in the sense that I am always eating &amp; cooking, but the very same ambition I have for food spans into the other areas of interest in my life, especially my work.</p>
-<p class="ts-body" style="position:absolute;left:771px;top:534px;width:546px">I get hungry where there is friction to resolve and systems to string together. Where there is potential for clarity, whimsy, or efficiency, there is me, hungry, greedy, gluttonous to make it happen.</p>
-<p class="ts-body" style="position:absolute;left:771px;top:624px;width:546px">Please note that while I am greedy, my core values stem from <span class="strong">empathy &amp; curiosity</span>. As much as I care about pushing beyond the limits, I care equally as much for how I get there. I believe it would be pointless to be hungry without also carefully making effort to understand &amp; connect with the peers, users, humans, involved.</p>
+<h1 class="ts-cs-head" data-top-after style="position:absolute;left:771px;top:140px;width:546px">So, why is Erin Hsu hungry?</h1>
+<div class="hl" data-sweep style="left:1055px;top:276px;width:262px;height:16px"></div>
+<div class="hl" data-sweep style="left:778px;top:308px;width:215px;height:16px"></div>
+<p class="over" style="position:absolute;left:771px;top:196px;width:546px;font-family:var(--sans);font-weight:300;font-size:24px;line-height:32px;letter-spacing:-0.01em;color:var(--ink)">I am a designer who leads with hunger. I see inefficiency &amp; incompetency in everything &amp; want it to be better. And then I think, what is stopping me from making that happen?</p>
+<p class="ts-body" style="position:absolute;left:771px;top:404px;width:546px">I use hunger as the primary way to describe myself because nothing else quite captures who I am so holistically. Yes, I am literally hungry in the sense that I am always eating &amp; cooking, but the very same ambition I have for food spans into the other areas of interest in my life, especially my work.</p>
+<p class="ts-body" style="position:absolute;left:771px;top:514px;width:546px">I get hungry where there is friction to resolve and systems to string together. Where there is potential for clarity, whimsy, or efficiency, there is me, hungry, greedy, gluttonous to make it happen.</p>
+<p class="ts-body" style="position:absolute;left:771px;top:604px;width:546px">Please note that while I am greedy, my core values stem from <span class="strong">empathy &amp; curiosity</span>. As much as I care about pushing beyond the limits, I care equally as much for how I get there. I believe it would be pointless to be hungry without also carefully making effort to understand &amp; connect with the peers, users, humans, involved.</p>
 """
-about += foot(905, mobile=mobile.about())
+about += foot(885, mobile=mobile.about())
 write("about/index.html", about)
 
 # ============================================================== PLAY
 # Nov 30: full-quality photos, shown uncropped; each piece goes into the shortest of the 4 Figma columns.
 PLAY = json.load(open(os.path.join(os.path.dirname(__file__), "play.json")))
 PIECES = {p["n"]: p for p in PLAY["pieces"]}
-COLS = [(195, 318), (543, 201), (774, 320), (1124, 201)]
+COLS = [(195, 201), (426, 318), (774, 201), (1005, 320)]
 # column order and box heights come straight from the Figma Play frame
 col_items = [[(PIECES[n], h) for n, h in col] for col in PLAY["cols"]]
 col_h = [sum(h for _, h in col) + 30 * len(col) for col in col_items]
-PLAY_H = int(160 + max(col_h) - 30 + 120 + 72)
+PLAY_H = 1620  # Figma Play frame
 play = head("Play — Erin Hsu", "Paintings, photography, illustration and other things Erin makes for fun.", PLAY_H)
 play += nav(2)
-play += '<div data-top-after style="position:absolute;left:0;top:120px;width:1px;height:1px"></div>\n'
+play += '<div data-top-after style="position:absolute;left:0;top:100px;width:1px;height:1px"></div>\n'
 for (x, w), items in zip(COLS, col_items):
-    play += f'<div style="position:absolute;left:{x}px;top:160px;width:{w}px;display:flex;flex-direction:column;gap:30px">\n'
+    play += f'<div style="position:absolute;left:{x}px;top:140px;width:{w}px;display:flex;flex-direction:column;gap:30px">\n'
     for p, h in items:
         play += "  " + media(f"{I}play/{p['n']:02d}.webp", w, h, alt=p["alt"]).replace('class="media"', 'class="media" data-hold', 1) + "\n"
     play += "</div>\n"
@@ -181,14 +181,14 @@ def job(title, org, when, where):
 
 
 B = lambda s: f'<span class="strong">{s}</span>'
-resume = head("Resume — Erin Hsu", "Education, experience, expertise and achievements.", 1509)
+resume = head("Resume — Erin Hsu", "Education, experience, expertise and achievements.", 1398)
 resume += nav(3)
 
 
 def R(x, y, w, cls, text, h=None):
     """One text block at its exact Figma position on the Resume frame (Nov 30 layout)."""
     fh = f' data-fh="{h}"' if h else ""
-    y -= 82  # Nov 30: the grid starts 82px higher than the original layout
+    y -= 102  # Nov 30: the grid starts 102px higher than the original layout
     return f'<p class="{cls}"{fh} style="position:absolute;left:{x}px;top:{y}px;width:{w}px">{text}</p>\n'
 
 
@@ -228,7 +228,7 @@ r += R(541, 1241, 315, TITLE, "xHacks 2026") + R(886, 1241, 248, DESC, B("1st pl
 r += R(541, 1297, 315, TITLE, "Lemon Publication 2026") + R(886, 1297, 248, DESC, "Featured print work, The Baby and the House")
 r += R(541, 1353, 315, TITLE, "Lemon Publication 2025") + R(886, 1353, 248, DESC, "Featured 2 paintings, 婆 [pó] and On a Hike")
 resume += r
-resume += foot(1509, mobile=mobile.resume())
+resume += foot(1398, mobile=mobile.resume())
 write("resume/index.html", resume)
 
 import casestudy  # noqa: E402  (GoTgt page lives in its own file)
