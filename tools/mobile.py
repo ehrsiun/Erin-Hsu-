@@ -80,9 +80,9 @@ def about():
     return (nav(1) + f"""<div class="m-gap32"></div>
 <div class="carousel m-carousel" data-carousel aria-roledescription="carousel" aria-label="Photos of Erin">
   <div class="carousel-track">
-    <figure class="carousel-slide">{img(I + "about-erin.jpg", "Erin holding a knife, about to cut a cake she made", ' style="aspect-ratio:461/649"')}<figcaption class="m-caption">Me holding a knife, about to cut a cake I made</figcaption></figure>
-    <figure class="carousel-slide">{img(I + "about-eating.jpg", "Erin biting into a bone at her birthday dinner", ' style="aspect-ratio:461/649"')}<figcaption class="m-caption">Proof of my hunger, from my 21st birthday dinner</figcaption></figure>
-    <figure class="carousel-slide">{img(I + "about-brothers.jpg", "Erin and her two brothers in the snow", ' style="aspect-ratio:461/649"')}<figcaption class="m-caption">Me and my two brothers, you’ll never guess our age order</figcaption></figure>
+    <figure class="carousel-slide">{img(I + "about-erin.jpg", "Erin holding a knife, about to cut a cake she made", ' style="aspect-ratio:461/607"')}<figcaption class="m-caption">Me holding a knife, about to cut a cake I made</figcaption></figure>
+    <figure class="carousel-slide">{img(I + "about-eating.jpg", "Erin biting into a bone at her birthday dinner", ' style="aspect-ratio:461/607"')}<figcaption class="m-caption">Proof of my hunger, from my 21st birthday dinner</figcaption></figure>
+    <figure class="carousel-slide">{img(I + "about-brothers.jpg", "Erin and her two brothers in the snow", ' style="aspect-ratio:461/607"')}<figcaption class="m-caption">Me and my two brothers, you’ll never guess our age order</figcaption></figure>
   </div>
 </div>
 <h1 class="m-h1" data-top-after>So, why is Erin Hsu hungry?</h1>

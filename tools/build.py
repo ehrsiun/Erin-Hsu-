@@ -124,26 +124,26 @@ home += foot(4353, raised=True, mobile=mobile.home())
 write("index.html", home)
 
 # ============================================================== ABOUT
-about = head("About — Erin Hsu", "So, why is Erin Hsu hungry?", 947)
+about = head("About — Erin Hsu", "So, why is Erin Hsu hungry?", 905)
 about += nav(1)
 about += f"""
-<div class="carousel" data-carousel aria-roledescription="carousel" aria-label="Photos of Erin" style="position:absolute;left:195px;top:160px;width:461px;height:685px">
+<div class="carousel" data-carousel aria-roledescription="carousel" aria-label="Photos of Erin" style="position:absolute;left:195px;top:160px;width:461px;height:643px">
   <div class="carousel-track">
-    <figure class="carousel-slide"><div class="media" style="width:461px;height:649px"><img src="{I}about-erin.jpg" alt="Erin holding a knife, about to cut a cake she made"></div><figcaption class="ts-section-cat" style="margin-top:14px">Me holding a knife, about to cut a cake I made</figcaption></figure>
-    <figure class="carousel-slide"><div class="media" style="width:461px;height:649px"><img src="{I}about-eating.jpg" alt="Erin biting into a bone at her birthday dinner" loading="lazy"></div><figcaption class="ts-section-cat" style="margin-top:14px">Proof of my hunger, from my 21st birthday dinner</figcaption></figure>
-    <figure class="carousel-slide"><div class="media" style="width:461px;height:649px"><img src="{I}about-brothers.jpg" alt="Erin and her two brothers in the snow" loading="lazy"></div><figcaption class="ts-section-cat" style="margin-top:14px">Me and my two brothers, you’ll never guess our age order</figcaption></figure>
+    <figure class="carousel-slide"><div class="media" style="width:461px;height:607px"><img src="{I}about-erin.jpg" alt="Erin holding a knife, about to cut a cake she made"></div><figcaption class="ts-section-cat" style="margin-top:14px">Me holding a knife, about to cut a cake I made</figcaption></figure>
+    <figure class="carousel-slide"><div class="media" style="width:461px;height:607px"><img src="{I}about-eating.jpg" alt="Erin biting into a bone at her birthday dinner" loading="lazy"></div><figcaption class="ts-section-cat" style="margin-top:14px">Proof of my hunger, from my 21st birthday dinner</figcaption></figure>
+    <figure class="carousel-slide"><div class="media" style="width:461px;height:607px"><img src="{I}about-brothers.jpg" alt="Erin and her two brothers in the snow" loading="lazy"></div><figcaption class="ts-section-cat" style="margin-top:14px">Me and my two brothers, you’ll never guess our age order</figcaption></figure>
   </div>
 </div>
 
-<h1 class="ts-cs-head" data-top-after style="position:absolute;left:771px;top:220px;width:546px">So, why is Erin Hsu hungry?</h1>
-<div class="hl" data-sweep style="left:1055px;top:356px;width:262px;height:16px"></div>
-<div class="hl" data-sweep style="left:778px;top:388px;width:215px;height:16px"></div>
-<p class="over" style="position:absolute;left:771px;top:276px;width:546px;font-family:var(--sans);font-weight:300;font-size:24px;line-height:32px;letter-spacing:-0.01em;color:var(--ink)">I am a designer who leads with hunger. I see inefficiency &amp; incompetency in everything &amp; want it to be better. And then I think, what is stopping me from making that happen?</p>
-<p class="ts-body" style="position:absolute;left:771px;top:484px;width:546px">I use hunger as the primary way to describe myself because nothing else quite captures who I am so holistically. Yes, I am literally hungry in the sense that I am always eating &amp; cooking, but the very same ambition I have for food spans into the other areas of interest in my life, especially my work.</p>
-<p class="ts-body" style="position:absolute;left:771px;top:594px;width:546px">I get hungry where there is friction to resolve and systems to string together. Where there is potential for clarity, whimsy, or efficiency, there is me, hungry, greedy, gluttonous to make it happen.</p>
-<p class="ts-body" style="position:absolute;left:771px;top:684px;width:546px">Please note that while I am greedy, my core values stem from <span class="strong">empathy &amp; curiosity</span>. As much as I care about pushing beyond the limits, I care equally as much for how I get there. I believe it would be pointless to be hungry without also carefully making effort to understand &amp; connect with the peers, users, humans, involved.</p>
+<h1 class="ts-cs-head" data-top-after style="position:absolute;left:771px;top:160px;width:546px">So, why is Erin Hsu hungry?</h1>
+<div class="hl" data-sweep style="left:1055px;top:296px;width:262px;height:16px"></div>
+<div class="hl" data-sweep style="left:778px;top:328px;width:215px;height:16px"></div>
+<p class="over" style="position:absolute;left:771px;top:216px;width:546px;font-family:var(--sans);font-weight:300;font-size:24px;line-height:32px;letter-spacing:-0.01em;color:var(--ink)">I am a designer who leads with hunger. I see inefficiency &amp; incompetency in everything &amp; want it to be better. And then I think, what is stopping me from making that happen?</p>
+<p class="ts-body" style="position:absolute;left:771px;top:424px;width:546px">I use hunger as the primary way to describe myself because nothing else quite captures who I am so holistically. Yes, I am literally hungry in the sense that I am always eating &amp; cooking, but the very same ambition I have for food spans into the other areas of interest in my life, especially my work.</p>
+<p class="ts-body" style="position:absolute;left:771px;top:534px;width:546px">I get hungry where there is friction to resolve and systems to string together. Where there is potential for clarity, whimsy, or efficiency, there is me, hungry, greedy, gluttonous to make it happen.</p>
+<p class="ts-body" style="position:absolute;left:771px;top:624px;width:546px">Please note that while I am greedy, my core values stem from <span class="strong">empathy &amp; curiosity</span>. As much as I care about pushing beyond the limits, I care equally as much for how I get there. I believe it would be pointless to be hungry without also carefully making effort to understand &amp; connect with the peers, users, humans, involved.</p>
 """
-about += foot(947, mobile=mobile.about())
+about += foot(905, mobile=mobile.about())
 write("about/index.html", about)
 
 # ============================================================== PLAY
