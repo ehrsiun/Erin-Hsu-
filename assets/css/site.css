@@ -59,7 +59,7 @@ button { all: unset; cursor: pointer; }
 em, .it { font-style: italic; }
 
 /* ---------- top nav (Work · About · Play · Resume) ---------- */
-.nav { position: absolute; left: 1001px; top: 116px; width: 401px; height: 40px; }
+.nav { position: absolute; left: 1001px; top: 80px; width: 401px; height: 40px; }
 .nav a {
   position: absolute; top: 20px;
   transition: color .15s ease;
@@ -72,7 +72,7 @@ em, .it { font-style: italic; }
 .nav .dot {
   position: absolute; top: 0; left: 0;
   width: 10px; height: 10px; border-radius: 50%;
-  background: var(--lime);
+  background: var(--deep);
   will-change: transform;
 }
 
@@ -149,8 +149,8 @@ em, .it { font-style: italic; }
 .toc a:hover, .side-nav a:hover, footer a:hover { color: var(--deep); }
 .side-nav a, footer a { transition: color .15s ease; }
 .to-top.raised { bottom: calc(87px * var(--z)); } /* sits just above the Home bottom nav */
-.link { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: transparent; transition: text-decoration-color .15s; }
-.link:hover { text-decoration-color: currentColor; }
+.link { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: currentColor; transition: opacity .15s; }
+.link:hover { opacity: .75; }
 .back img { transition: transform .2s; }
 
 /* Home: bottom-left nav appears once the top nav has scrolled away */
@@ -259,3 +259,18 @@ em, .it { font-style: italic; }
 .r-org   { font-family: var(--sans); font-weight: 400; font-size: 16px; line-height: 20px; color: var(--muted); }
 .r-org.ink { color: var(--ink); }
 .r-meta, .r-desc { font-family: var(--sans); font-weight: 300; font-size: 16px; line-height: 20px; color: var(--muted); }
+
+/* ---------- Figma type system (Nov 30) ---------- */
+.ts-section-header  { font-family: var(--serif); font-weight: 400; font-size: 24px; line-height: 32px; letter-spacing: -0.01em; color: var(--ink); }
+.ts-section-cat     { font-family: var(--serif); font-weight: 300; font-style: italic; font-size: 20px; line-height: 27px; letter-spacing: -0.01em; color: var(--ink); }
+.ts-body            { font-family: var(--sans); font-weight: 300; font-size: 16px; line-height: 20px; letter-spacing: -0.01em; color: var(--muted); }
+.ts-body-bold       { font-family: var(--sans); font-weight: 400; font-size: 16px; line-height: 20px; letter-spacing: -0.01em; color: var(--ink); }
+.ts-body-tiny       { font-family: var(--sans); font-weight: 300; font-size: 12px; line-height: 20px; letter-spacing: -0.01em; color: #6E6E6E; }
+.ts-emphasis        { font-family: var(--serif); font-weight: 400; font-style: italic; font-size: 24px; line-height: 32px; letter-spacing: -0.01em; color: var(--ink); }
+.ts-cs-head         { font-family: var(--serif); font-weight: 400; font-size: 32px; line-height: 36px; letter-spacing: -0.01em; color: var(--ink); }
+.ts-cs-caption      { font-family: var(--serif); font-weight: 300; font-style: italic; font-size: 24px; line-height: 32px; letter-spacing: -0.01em; color: var(--ink); }
+.ts-cs-bold         { font-family: var(--sans); font-weight: 400; font-size: 20px; line-height: 25px; color: var(--ink); }
+.ts-cs-body         { font-family: var(--sans); font-weight: 300; font-size: 20px; line-height: 25px; color: var(--muted); }
+.ts-cs-link         { font-family: var(--sans); font-weight: 300; font-size: 20px; line-height: 25px; color: var(--deep); }
+.ts-link            { font-family: var(--sans); font-weight: 400; font-size: 16px; line-height: 20px; letter-spacing: -0.01em; color: var(--deep); }
+.ts-body .strong, .ts-cs-body .strong { font-weight: 400; color: var(--ink); }

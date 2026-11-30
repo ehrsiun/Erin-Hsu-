@@ -64,10 +64,14 @@ def home():
 """
             + card("GoTgt", "Designing spontaneous connection within busy routines", "Lead Designer", "Jan-May 2026",
                    vid("gotgt-wordmark-motion", "1006/616", "GoTgt wordmark animation"), False)
+            + card("School of Fish", "Making attendance feel like a game worth playing", "Product Designer", "April 2026",
+                   img(I + "school-of-fish-thumb.png", "School of Fish", ' style="aspect-ratio:1006/566"'), True)
+            + card("Omokagé", "Creating the visual identity of a SF &amp; Japanese fine dining restaurant", "Solo Brand Designer", "Sept-Nov 2026",
+                   img(I + "omokage-thumb.jpg", "Omokagé Instagram mockups", ' style="aspect-ratio:1006/566"'), True)
             + card("Wild Font Finder", "Whimsical tool for designers to collect fonts in the wild", "Solo Designer", "Oct 2026",
                    vid("wild-font-finder", "1006/566", "Wild Font Finder app on a phone"), True)
             + card("Lunar Gala", "Reshaping the direction of photography of the largest fashion organization in Pennsylvania",
-                   "Head of Photography", "Aug 2024-May 2026", vid("lunar-gala-thumbnail", "1006/566", "Lunar Gala runway"), True)
+                   "Director of Photo", "Aug 2024-May 2026", vid("lunar-gala-thumbnail", "1006/566", "Lunar Gala runway"), True)
             + "</div>\n" + FOOT)
 
 
@@ -77,7 +81,7 @@ def about():
 {img(I + "about-erin.jpg", "Erin holding a knife, about to cut a cake she made", ' style="aspect-ratio:491/691"')}
 <p class="m-caption">Me holding a knife, about to cut a cake I made</p>
 <h1 class="m-h1" data-top-after>So, why is Erin Hsu hungry?</h1>
-<p class="m-lead">I am a designer who leads with gluttony &amp; greed. I see inefficiency &amp; incompetency in everything &amp; want it to be better. And then I think, <em>what is stopping me from making that happen?</em></p>
+<p class="m-lead">I am a designer who leads with hunger. I see inefficiency &amp; incompetency in everything &amp; want it to be better. And then I think, <em>what is stopping me from making that happen?</em></p>
 <div class="m-body m-body-15">
   <p>I use hunger as the primary way to describe myself because nothing else quite captures who I am so holistically. Yes, I am literally hungry in the sense that I am always eating &amp; cooking, but the very same ambition I have for food spans into the other areas of interest in my life, especially my work.</p>
   <p>I get hungry where there is friction to resolve and systems to string together. Where there is potential for clarity, whimsy, or efficiency, there is me, hungry, greedy, gluttonous to make it happen.</p>
@@ -180,7 +184,7 @@ def gotgt():
         body += vid(name, "545/631", cap.replace("&amp;", "&")) + p(cap, "m-p m-cap")
     out += sec("Overview", 'A social app that makes it so easy to see your friends that it is a <span class="mark">net positive</span> to initiate, even when you’re busy', body)
     # Context
-    steps = ["Generate a product idea &amp; compete with ~20 other students", "Winning 4 ideas move to 2nd round with a team of 4",
+    steps = ["Generate a product idea &amp; compete with ~20 other students", "Winning 4 ideas move to the final round with a team of 4",
              "Team must prove the business &amp; user value through a MVP test", "Final deliverable is a presentation pitch to investors"]
     out += sec("Context &amp; Constraints", "Semester-long competition in a digital service innovation class",
                '<ol class="m-steps">' + "".join(f"<li>{s}</li>" for s in steps) + "</ol>")
@@ -216,9 +220,8 @@ def gotgt():
             '<p>We never got to work on the design aspect, <em><span class="mark">what if I designed it on my own?</span></em></p></div>\n')
     # Solo
     out += sec("Solo Designing", "Started with the framework we already had",
-               img(C + "solo-wordmark.png", "Early GoTgt home screen next to the GoTgt wordmark", ' style="aspect-ratio:889/505"')
+               img(C + "solo-wordmark2.png", "Early GoTgt home screen next to the GoTgt wordmark", ' style="aspect-ratio:776/500"')
                + p("I took notice something in the way the words fit together in GoTgt &amp; an idea was born...")
-               + f'<div class="m-curl"><img src="{S}curl1.svg" alt=""></div>'
                + f'<img class="m-ill" src="{S}wordmark-guys.svg" alt="The GoTgt wordmark with the o’s turned into lil guys" style="aspect-ratio:607/603">')
     # Character
     out += sec("Character Design", "“lil guys” as the mascot for a spontaneous social app",
@@ -238,19 +241,24 @@ def gotgt():
                + p("Which made it really exciting to jump into establishing components")
                + img(C + "components-1.png", "GoTgt nav bar states", ' style="aspect-ratio:429/481"')
                + img(C + "components-2.png", "GoTgt toggle", ' style="aspect-ratio:429/193"')
-               + p("Anytime there is a circle, there is opportunity to make it a lil guy with 2 simple dots"))
+               + p("Any time there is a circle, there is opportunity to make it a lil guy with 2 simple dots"))
     # Motion
     out += sec("Motion &amp; Animation", "Bringing life to the lil guys &amp; interactions through motion",
                p("From the birth of the lil guys, I had always seen them very clearly walking")
                + p("It could be used for loading states, splash screen, wordmark motion... endless possibilities!")
                + p("Drawing out individual frames to show to Claude")
-               + f'<img class="m-ill" src="{S}walk-frames.svg" alt="Three hand-drawn walk cycle frames" style="aspect-ratio:902/326">'
+               + f'<img class="m-ill" src="{I}cs/walk-frames.png" alt="Three hand-drawn walk cycle frames" style="aspect-ratio:790/254">'
                + f'<p class="m-p">Which initially did not work super well... {face("frown", " style=\"vertical-align:-8px\"")}</p>'
                + f'<img class="m-ill" src="{G}walk_preview.gif" alt="An early, wobbly walk cycle" loading="lazy" style="aspect-ratio:682/606;object-fit:cover">'
                + f'<p class="m-p">But then I iterated through it, working between Claude &amp; Figma Motion! {face("smile", " style=\"vertical-align:-4px\"")}</p>'
                + f'<img class="m-ill" src="{G}walk-cycle.gif" alt="The finished lil guy walk cycle" loading="lazy" style="aspect-ratio:660/638;object-fit:cover">'
                + p("This also meant I could bring the workmark motion vision to life!")
                + vid("gotgt-wordmark-motion", "891/1039", "GoTgt wordmark motion"))
+    # Final overview
+    out += sec("Final Overview", "4 Flows &amp; 31 Screens",
+               img(C + "final-flows.png", "All 31 GoTgt screens laid out by flow", ' style="aspect-ratio:776/709"')
+               + img(C + "final-prototype.png", "The GoTgt prototype wiring between screens", ' style="aspect-ratio:776/648"')
+               + '<p class="m-p ink">Check out the prototype <a class="link" style="color:var(--deep)" href="https://go-tgt.vercel.app" target="_blank" rel="noopener">here</a>!</p>')
     # Reflections
     paras = ["GoTgt was created for the purpose of winning, yet that ended up catapulting a journey in product thinking &amp; design that I have never been so invested in. Finding a real problem space that I genuinely cared about in the beginning made every step of this process not just more intentional, but easy.",
              "To be very honest, a lot of the courses at CMU within HCI are not very design focused, and I was once again disappointed when there was no opportunity to learn how to “properly” do the product designing.",
