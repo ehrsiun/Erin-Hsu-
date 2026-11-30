@@ -21,6 +21,7 @@ def tag_figma_heights(html):
         k = key.replace("&", "&amp;").strip()
         i = html.find(">" + k, html.find("<body"))
         while i != -1:
+            hit = i
             j = html.rfind("<", 0, i)
             tag = html[j:i]
             if tag.startswith("<span"):            # text starts with a bold span: tag its parent instead
@@ -29,7 +30,7 @@ def tag_figma_heights(html):
             if not tag.startswith("</") and "data-fh" not in tag:
                 html = html[:i] + f' data-fh="{h}"' + html[i:]
                 break
-            i = html.find(">" + k, i + 1)
+            i = html.find(">" + k, hit + 1)
     return html
 
 
@@ -172,60 +173,53 @@ def job(title, org, when, where):
 
 
 B = lambda s: f'<span class="strong">{s}</span>'
-resume = head("Resume — Erin Hsu", "Education, experience, expertise and achievements.", 1703)
+resume = head("Resume — Erin Hsu", "Education, experience, expertise and achievements.", 1509)
 resume += nav(3)
-resume += f"""
-<div data-top-after style="position:absolute;left:0;top:156px;width:1px;height:1px"></div>
-<div style="position:absolute;left:195px;top:242px;width:1122px;display:flex;flex-direction:column;gap:100px">
 
-  <section style="position:relative;height:88px">
-    <h2 class="t-label ink">Education</h2>
-    <div style="position:absolute;left:231px;top:0">
-      <div style="width:315px">
-        <p class="t-24 ink">Carnegie Mellon University</p>
-        <div style="margin-top:8px"><p class="t-20l">Aug 2023 - May 2027</p><p class="t-20l">Pittsburgh, PA</p></div>
-      </div>
-      <div style="position:absolute;left:345px;top:0;width:430px">
-        <p class="t-20 ink">B.S. Human-Computer Interaction (HCI)</p>
-        <p class="t-20 ink" style="margin-top:5px;height:22.6px">B.A. Visual Experience Design</p>
-        <p class="t-20l" style="margin-top:5px">3.83 GPA</p>
-      </div>
-    </div>
-  </section>
 
-  <section style="position:relative">
-    <h2 class="t-label ink" style="position:absolute;left:0;top:0">Experience</h2>
-    <div style="margin-left:231px;display:flex;flex-direction:column;gap:49px">
-      {rrow(job("Product Design Intern", "Empyrean Technology", "May – July 2026", "San Jose, CA"),
-            B("Designed and prototyped") + " a license request portal to replace an email-only process; Turned a software requirements spec into " + B("2 user flows") + " using Figma and Claude; Conducted user testing &amp; packaged the prototype to ship")}
-      {rrow(job("Digital Media Design Intern", "Chinese American Coalition for Compassionate Care", "May – August 2026", "Cupertino, CA"),
-            B("Built and shipped 2") + " custom CSS plugins using Claude Code; Redesigned the nonprofit’s homepage from a WordPress template into a readable, structured experience for Chinese American elders and caregivers", right_x=345)}
-      {rrow(job("Executive Director", "Lunar Gala", "May 2026 – Present", "Pittsburgh, PA"),
-            "Producing Pennsylvania's largest annual fashion show for " + B("1,500+ attendees") + ", managing of " + B("200 members") + " across " + "8 departments &amp; 13 subdepartments; Previously " + B("Director of Production") + ", overseeing lighting, sound, stage management, &amp; livestream, &amp; " + B("Director of Photography") + " over 15 photographers")}
-      {rrow(job("Teaching Assistant", "CMU School of Design", "Jan – May 2026", "Pittsburgh, PA"),
-            "Supported " + B("20 students in Information Design course") + " through critiques on communication design and data visualization, guiding their design reasoning across iterations")}
-    </div>
-  </section>
+def R(x, y, w, cls, text, h=None):
+    """One text block at its exact Figma position on the Resume frame (Nov 30 layout)."""
+    fh = f' data-fh="{h}"' if h else ""
+    return f'<p class="{cls}"{fh} style="position:absolute;left:{x}px;top:{y}px;width:{w}px">{text}</p>\n'
 
-  <section style="position:relative">
-    <h2 class="t-label ink" style="position:absolute;left:0;top:0">Expertise</h2>
-    <div style="margin-left:231px;display:flex;flex-direction:column;gap:40px">
-      {rrow('<p class="t-24 ink">Skills</p>', "Visual design, Product thinking, Prototyping, Design systems, Branding, Illustration, User research, Usability testing, User flow, English (native), Mandarin (native)")}
-      {rrow('<p class="t-24 ink">Software</p>', "Figma (Make, Motion, Jam), Adobe Creative Cloud, Claude (Code, Design), WordPress, CSS, Python, Miro")}
-    </div>
-  </section>
 
-  <section style="position:relative">
-    <h2 class="t-label ink" style="position:absolute;left:0;top:0">Achievements</h2>
-    <div style="margin-left:231px;display:flex;flex-direction:column;gap:8px">
-      {rrow('<p class="t-24 ink">xHacks 2026</p>', B("1st place ") + "with a team of 4, among ~120 participants", right_w=429.8)}
-      {rrow('<p class="t-24 ink">Lemon Publication 2026</p>', "Featured print work, The Baby and the House", right_w=429.8)}
-      {rrow('<p class="t-24 ink">Lemon Publication 2025</p>', "Featured 2 paintings, 婆 [pó] and On a Hike", right_w=429.8)}
-    </div>
-  </section>
-</div>
-"""
-resume += foot(1703, mobile=mobile.resume())
+LABEL, TITLE, ORG, META, DESC = "r-label", "r-title ink", "r-org", "r-meta", "r-desc"
+r = '<div data-top-after style="position:absolute;left:0;top:156px;width:1px;height:1px"></div>\n'
+# Education
+r += R(310, 242, 220, LABEL, "Education")
+r += R(541, 242, 315, TITLE, "Carnegie Mellon University")
+r += R(541, 275, 267, META, "Aug 2023 - May 2027") + R(541, 295, 267, META, "Pittsburgh, PA")
+r += R(886, 242, 316, "r-org ink", "B.S. Human-Computer Interaction (HCI)")
+r += R(886, 264, 316, "r-org ink", "B.A. Visual Experience Design")
+r += R(886, 289, 316, META, "3.83 GPA")
+# Experience
+r += R(310, 379, 220, LABEL, "Experience")
+jobs = [
+    (379, "Product Design Intern", "Empyrean Technology", "May – July 2026", "San Jose, CA",
+     B("Designed and prototyped") + " a license request portal to replace an email-only process; Turned a software requirements spec into " + B("2 user flows") + " using Figma and Claude; Conducted user testing &amp; packaged the prototype to ship"),
+    (531, "Digital Media Design Intern", "Chinese American Coalition for Compassionate Care", "May – August 2026", "Cupertino, CA",
+     B("Built and shipped 2") + " custom CSS plugins using Claude Code; Redesigned the nonprofit’s homepage from a WordPress template into a readable, structured experience for Chinese American elders and caregivers"),
+    (676, "Executive Director", "Lunar Gala", "May 2026 – Present", "Pittsburgh, PA",
+     "Producing Pennsylvania's largest annual fashion show for " + B("1,500+ attendees") + ", managing of " + B("200 members") + " across 8 departments &amp; 13 subdepartments; Previously " + B("Director of Production") + ", overseeing lighting, sound, stage management, &amp; livestream, &amp; " + B("Director of Photography") + " over 15 photographers"),
+    (848, "Teaching Assistant", "CMU School of Design", "Jan – May 2026", "Pittsburgh, PA",
+     "Supported " + B("20 students in Information Design course") + " through critiques on communication design and data visualization, guiding their design reasoning across iterations"),
+]
+for (y, title, org, when, where, desc), fh in zip(jobs, (120, 100, 140, 80)):
+    two = "Coalition" in org          # org wraps to 2 lines, so dates sit 20px lower
+    r += R(541, y, 315, TITLE, title) + R(541, y + 25, 315, ORG, org)
+    r += R(541, y + (73 if two else 53), 267, META, when) + R(541, y + (93 if two else 73), 267, META, where)
+    r += R(886, y, 316, DESC, desc, h=fh)
+# Expertise
+r += R(310, 1005, 220, LABEL, "Expertise")
+r += R(541, 1005, 315, TITLE, "Skills") + R(886, 1005, 316, DESC, "Visual design, Product thinking, Prototyping, Design systems, Branding, Illustration, User research, Usability testing, User flow, English (native), Mandarin (native)")
+r += R(541, 1117, 315, TITLE, "Software") + R(886, 1117, 316, DESC, "Figma (Make, Motion, Jam), Adobe Creative Cloud, Claude (Code, Design), WordPress, CSS, Python, Miro")
+# Achievements
+r += R(310, 1241, 220, LABEL, "Achievements")
+r += R(541, 1241, 315, TITLE, "xHacks 2026") + R(886, 1241, 248, DESC, B("1st place ") + "with a team of 4, among ~120 participants", h=40)
+r += R(541, 1297, 315, TITLE, "Lemon Publication 2026") + R(886, 1297, 248, DESC, "Featured print work, The Baby and the House")
+r += R(541, 1353, 315, TITLE, "Lemon Publication 2025") + R(886, 1353, 248, DESC, "Featured 2 paintings, 婆 [pó] and On a Hike")
+resume += r
+resume += foot(1509, mobile=mobile.resume())
 write("resume/index.html", resume)
 
 import casestudy  # noqa: E402  (GoTgt page lives in its own file)
