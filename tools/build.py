@@ -85,7 +85,7 @@ home += """<div class="hl" data-sweep="load" style="left:259px;top:81px;width:17
 
 <aside style="position:absolute;left:0;top:73px;width:396px;height:4280px">
   <!-- Figma "Frame 45": scrolls up with the page, then stays put once it reaches the top -->
-  <div class="side-fixed" style="position:sticky;top:0;height:var(--vhd)">
+  <div class="side-fixed" style="position:sticky;top:-20px;height:calc(var(--vhd) + 20px)">
     <div class="ts-body" style="position:absolute;left:80px;top:82px;width:308px">
       <p>Hi! I’m a product designer studying Human-Computer Interaction, Design, &amp; Art @ Carnegie Mellon University.</p>
       <p style="margin-top:12px">I am interested in how design can translate complexity into delightful, human experiences.</p>
@@ -94,9 +94,9 @@ home += """<div class="hl" data-sweep="load" style="left:259px;top:81px;width:17
     <div class="picker" role="group" aria-label="Pick a cursor: stamp a smiley, stamp a frown, or the normal cursor" style="position:absolute;left:0;top:0">
       <button data-mode="smile" aria-label="Smiley stamp" style="left:80px;top:290px;width:41.5px;height:26.9px" data-face="smile"></button>
       <button data-mode="frown" aria-label="Frowny stamp" style="left:147px;top:289px;width:41.8px;height:35.2px" data-face="frown"></button>
-      <button data-mode="ball" aria-label="Normal cursor" class="ball-opt" style="left:215px;top:286px;width:33px;height:33px"></button>
+      <button data-mode="ball" aria-label="Normal cursor" class="ball-opt" style="left:221.5px;top:292.5px;width:20px;height:20px"></button>
     </div>
-    <nav class="t-nav side-nav reveal" aria-label="More" style="position:absolute;left:0;top:calc(var(--vhd) - 63px);width:396px;height:20px">
+    <nav class="t-nav side-nav reveal" aria-label="More" style="position:absolute;left:0;top:calc(var(--vhd) - 43px);width:396px;height:20px">
       <a href="/about/" style="position:absolute;left:80px">About</a>
       <a href="/play/" style="position:absolute;left:195px">Play</a>
       <a href="/resume/" style="position:absolute;left:310px">Resume</a>
