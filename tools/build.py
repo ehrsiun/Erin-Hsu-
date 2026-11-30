@@ -149,12 +149,11 @@ write("about/index.html", about)
 # ============================================================== PLAY
 # Nov 30: full-quality photos, shown uncropped; each piece goes into the shortest of the 4 Figma columns.
 PLAY = json.load(open(os.path.join(os.path.dirname(__file__), "play.json")))
+PIECES = {p["n"]: p for p in PLAY["pieces"]}
 COLS = [(195, 318), (543, 201), (774, 320), (1124, 201)]
-col_items, col_h = [[] for _ in COLS], [0.0] * 4
-for p in PLAY:
-    c = min(range(4), key=lambda k: col_h[k] + COLS[k][1] * p["h"] / p["w"])
-    h = round(COLS[c][1] * p["h"] / p["w"], 1)
-    col_items[c].append((p, h)); col_h[c] += h + 30
+# column order and box heights come straight from the Figma Play frame
+col_items = [[(PIECES[n], h) for n, h in col] for col in PLAY["cols"]]
+col_h = [sum(h for _, h in col) + 30 * len(col) for col in col_items]
 PLAY_H = int(160 + max(col_h) - 30 + 120 + 72)
 play = head("Play — Erin Hsu", "Paintings, photography, illustration and other things Erin makes for fun.", PLAY_H)
 play += nav(2)

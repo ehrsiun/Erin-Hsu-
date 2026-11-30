@@ -98,9 +98,17 @@ def about():
 # ============================================================== PLAY
 def play():
     import json, os
-    pieces = json.load(open(os.path.join(os.path.dirname(__file__), "play.json")))
+    data = json.load(open(os.path.join(os.path.dirname(__file__), "play.json")))
+    pieces = {p["n"]: p for p in data["pieces"]}
+    # read the Figma desktop grid top-to-bottom (by each box's top edge), then pour into 2 columns
+    seq = []
+    for col in data["cols"]:
+        y = 0
+        for n, h in col:
+            seq.append((y, n)); y += h + 30
     cols, hs = [[], []], [0.0, 0.0]
-    for p in pieces:
+    for _, n in sorted(seq):
+        p = pieces[n]
         c = 0 if hs[0] <= hs[1] else 1
         cols[c].append(f'<div class="m-media" data-hold style="aspect-ratio:{p["w"]}/{p["h"]}"><img src="{I}play/{p["n"]:02d}.webp" alt="{p["alt"]}" loading="lazy" decoding="async"></div>')
         hs[c] += p["h"] / p["w"] + 0.1

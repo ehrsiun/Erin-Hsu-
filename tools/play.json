@@ -1,104 +1,184 @@
-[
- {
-  "n": 12,
-  "w": 1932,
-  "h": 2576,
-  "alt": "Bridge color studies"
- },
- {
-  "n": 2,
-  "w": 1932,
-  "h": 2576,
-  "alt": "Overgrown bridge, oil painting"
- },
- {
-  "n": 3,
-  "w": 483,
-  "h": 322,
-  "alt": "Thai Gourmet, photography"
- },
- {
-  "n": 4,
-  "w": 1932,
-  "h": 2576,
-  "alt": "Black & white portrait series"
- },
- {
-  "n": 8,
-  "w": 2048,
-  "h": 1538,
-  "alt": "Almond jasmine chantilly cake & prosciutto dip"
- },
- {
-  "n": 11,
-  "w": 1932,
-  "h": 2576,
-  "alt": "Oil studies & self-portraits"
- },
- {
-  "n": 7,
-  "w": 2576,
-  "h": 1720,
-  "alt": "Restaurant zine spread"
- },
- {
-  "n": 5,
-  "w": 1932,
-  "h": 2576,
-  "alt": "Pittsburgh Taco Festival posters"
- },
- {
-  "n": 1,
-  "w": 1932,
-  "h": 2576,
-  "alt": "Earl grey, blackberry & pistachio cake"
- },
- {
-  "n": 10,
-  "w": 1932,
-  "h": 2576,
-  "alt": "Print series"
- },
- {
-  "n": 15,
-  "w": 1985,
-  "h": 2576,
-  "alt": "Pink landscape, acrylic"
- },
- {
-  "n": 14,
-  "w": 1932,
-  "h": 2576,
-  "alt": "Gouache color studies"
- },
- {
-  "n": 9,
-  "w": 2713,
-  "h": 2048,
-  "alt": "Concert photography"
- },
- {
-  "n": 13,
-  "w": 1840,
-  "h": 2576,
-  "alt": "Lunar Gala photography"
- },
- {
-  "n": 6,
-  "w": 1919,
-  "h": 2576,
-  "alt": "Kitchen, pastel"
- },
- {
-  "n": 16,
-  "w": 1932,
-  "h": 2576,
-  "alt": "Risograph zine"
- },
- {
-  "n": 17,
-  "w": 1932,
-  "h": 2576,
-  "alt": "River swimmers, oil painting"
- }
-]
+{
+ "cols": [
+  [
+   [
+    3,
+    212
+   ],
+   [
+    15,
+    413
+   ],
+   [
+    7,
+    212
+   ],
+   [
+    17,
+    424
+   ]
+  ],
+  [
+   [
+    13,
+    281
+   ],
+   [
+    12,
+    268
+   ],
+   [
+    8,
+    151
+   ],
+   [
+    5,
+    268
+   ],
+   [
+    14,
+    268
+   ]
+  ],
+  [
+   [
+    4,
+    427
+   ],
+   [
+    11,
+    427
+   ],
+   [
+    6,
+    430
+   ]
+  ],
+  [
+   [
+    2,
+    268
+   ],
+   [
+    9,
+    152
+   ],
+   [
+    1,
+    268
+   ],
+   [
+    16,
+    268
+   ],
+   [
+    10,
+    268
+   ]
+  ]
+ ],
+ "pieces": [
+  {
+   "n": 12,
+   "w": 1932,
+   "h": 2576,
+   "alt": "Bridge color studies"
+  },
+  {
+   "n": 2,
+   "w": 1932,
+   "h": 2576,
+   "alt": "Overgrown bridge, oil painting"
+  },
+  {
+   "n": 3,
+   "w": 483,
+   "h": 322,
+   "alt": "Thai Gourmet, photography"
+  },
+  {
+   "n": 4,
+   "w": 1932,
+   "h": 2576,
+   "alt": "Black & white portrait series"
+  },
+  {
+   "n": 8,
+   "w": 2048,
+   "h": 1538,
+   "alt": "Almond jasmine chantilly cake & prosciutto dip"
+  },
+  {
+   "n": 11,
+   "w": 1932,
+   "h": 2576,
+   "alt": "Oil studies & self-portraits"
+  },
+  {
+   "n": 7,
+   "w": 2576,
+   "h": 1720,
+   "alt": "Restaurant zine spread"
+  },
+  {
+   "n": 5,
+   "w": 1932,
+   "h": 2576,
+   "alt": "Pittsburgh Taco Festival posters"
+  },
+  {
+   "n": 1,
+   "w": 1932,
+   "h": 2576,
+   "alt": "Earl grey, blackberry & pistachio cake"
+  },
+  {
+   "n": 10,
+   "w": 1932,
+   "h": 2576,
+   "alt": "Print series"
+  },
+  {
+   "n": 15,
+   "w": 1985,
+   "h": 2576,
+   "alt": "Pink landscape, acrylic"
+  },
+  {
+   "n": 14,
+   "w": 1932,
+   "h": 2576,
+   "alt": "Gouache color studies"
+  },
+  {
+   "n": 9,
+   "w": 2713,
+   "h": 2048,
+   "alt": "Concert photography"
+  },
+  {
+   "n": 13,
+   "w": 1840,
+   "h": 2576,
+   "alt": "Lunar Gala photography"
+  },
+  {
+   "n": 6,
+   "w": 1919,
+   "h": 2576,
+   "alt": "Kitchen, pastel"
+  },
+  {
+   "n": 16,
+   "w": 1932,
+   "h": 2576,
+   "alt": "Risograph zine"
+  },
+  {
+   "n": 17,
+   "w": 1932,
+   "h": 2576,
+   "alt": "River swimmers, oil painting"
+  }
+ ]
+}
