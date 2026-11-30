@@ -71,15 +71,20 @@ def home():
             + card("Wild Font Finder", "Whimsical tool for designers to collect fonts in the wild", "Solo Designer", "Oct 2026",
                    vid("wild-font-finder", "1006/566", "Wild Font Finder app on a phone"), True)
             + card("Lunar Gala", "Reshaping the direction of photography of the largest fashion organization in Pennsylvania",
-                   "Director of Photo", "Aug 2024-May 2026", vid("lunar-gala-thumbnail", "1006/566", "Lunar Gala runway"), True)
+                   "Director of Photography", "Aug 2024-May 2026", vid("lunar-gala-thumbnail", "1006/566", "Lunar Gala runway"), True)
             + "</div>\n" + FOOT)
 
 
 # ============================================================== ABOUT
 def about():
     return (nav(1) + f"""<div class="m-gap32"></div>
-{img(I + "about-erin.jpg", "Erin holding a knife, about to cut a cake she made", ' style="aspect-ratio:431/607"')}
-<p class="m-caption">Me holding a knife, about to cut a cake I made</p>
+<div class="carousel m-carousel" data-carousel aria-roledescription="carousel" aria-label="Photos of Erin">
+  <div class="carousel-track">
+    <figure class="carousel-slide">{img(I + "about-erin.jpg", "Erin holding a knife, about to cut a cake she made", ' style="aspect-ratio:461/649"')}<figcaption class="m-caption">Me holding a knife, about to cut a cake I made</figcaption></figure>
+    <figure class="carousel-slide">{img(I + "about-eating.jpg", "Erin biting into a bone at her birthday dinner", ' style="aspect-ratio:461/649"')}<figcaption class="m-caption">Proof of my hunger, from my 21st birthday dinner</figcaption></figure>
+    <figure class="carousel-slide">{img(I + "about-brothers.jpg", "Erin and her two brothers in the snow", ' style="aspect-ratio:461/649"')}<figcaption class="m-caption">Me and my two brothers, you’ll never guess our age order</figcaption></figure>
+  </div>
+</div>
 <h1 class="m-h1" data-top-after>So, why is Erin Hsu hungry?</h1>
 <p class="m-lead">I am a designer who leads with hunger. I see inefficiency &amp; incompetency in everything &amp; want it to be better. And then I think, what is stopping me from making that happen?</p>
 <div class="m-body m-body-15">
@@ -92,15 +97,13 @@ def about():
 
 # ============================================================== PLAY
 def play():
-    # same pieces as desktop (01-18), poured into two columns, each piece going to the shorter column
-    heights = [424, 424, 212, 222.5, 268.9, 268, 269.8, 287, 213, 99.8, 241.6, 347.9, 165.6, 186, 281.4, 310, 260.9, 268]
-    widths = [318] * 4 + [201] * 4 + [320] * 5 + [201] * 5
+    import json, os
+    pieces = json.load(open(os.path.join(os.path.dirname(__file__), "play.json")))
     cols, hs = [[], []], [0.0, 0.0]
-    for n, (h, w) in enumerate(zip(heights, widths), 1):
-        r = h / w
+    for p in pieces:
         c = 0 if hs[0] <= hs[1] else 1
-        cols[c].append(f'<div class="m-media" data-hold style="aspect-ratio:{w}/{h}"><img src="{I}play/{n:02d}.webp" alt="" loading="lazy" decoding="async"></div>')
-        hs[c] += r + 0.1
+        cols[c].append(f'<div class="m-media" data-hold style="aspect-ratio:{p["w"]}/{p["h"]}"><img src="{I}play/{p["n"]:02d}.webp" alt="{p["alt"]}" loading="lazy" decoding="async"></div>')
+        hs[c] += p["h"] / p["w"] + 0.1
     return (nav(2) + '<div class="m-gap32" data-top-after></div>\n<div class="m-play">'
             + "".join(f'<div>{"".join(c)}</div>' for c in cols) + "</div>\n" + FOOT)
 

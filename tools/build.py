@@ -88,13 +88,13 @@ home += """<div class="hl" data-sweep="load" style="left:259px;top:101px;width:1
   <div class="side-fixed" style="position:sticky;top:0;height:var(--vhd)">
     <div class="ts-body" style="position:absolute;left:80px;top:82px;width:308px">
       <p>Hi! I’m a product designer studying Human-Computer Interaction, Design, &amp; Art @ Carnegie Mellon University.</p>
-      <p style="margin-top:20px">I am interested in how design can translate complexity into delightful, human experiences.</p>
-      <p style="margin-top:20px">But most of the time, I am just <a href="/about/" class="link ts-link">hungry...</a></p>
+      <p style="margin-top:12px">I am interested in how design can translate complexity into delightful, human experiences.</p>
+      <p style="margin-top:12px">But most of the time, I am just <a href="/about/" class="link ts-link">hungry...</a></p>
     </div>
     <div class="picker" role="group" aria-label="Pick a cursor: stamp a smiley, stamp a frown, or the normal cursor" style="position:absolute;left:0;top:0">
-      <button data-mode="smile" aria-label="Smiley stamp" style="left:81px;top:429px;width:41.5px;height:26.9px" data-face="smile"></button>
-      <button data-mode="frown" aria-label="Frowny stamp" style="left:150px;top:428px;width:41.8px;height:35.2px" data-face="frown"></button>
-      <button data-mode="ball" aria-label="Normal cursor" class="ball-opt" style="left:218px;top:428px;width:33px;height:33px"></button>
+      <button data-mode="smile" aria-label="Smiley stamp" style="left:80px;top:290px;width:41.5px;height:26.9px" data-face="smile"></button>
+      <button data-mode="frown" aria-label="Frowny stamp" style="left:147px;top:289px;width:41.8px;height:35.2px" data-face="frown"></button>
+      <button data-mode="ball" aria-label="Normal cursor" class="ball-opt" style="left:215px;top:286px;width:33px;height:33px"></button>
     </div>
     <nav class="t-nav side-nav reveal" aria-label="More" style="position:absolute;left:0;top:calc(var(--vhd) - 63px);width:396px;height:20px">
       <a href="/about/" style="position:absolute;left:80px">About</a>
@@ -114,7 +114,7 @@ home += card(2, "Omokagé", "Creating the visual identity of a SF &amp; Japanese
 home += card(3, "Wild Font Finder", "Whimsical tool for designers to collect fonts in the wild", "Solo Designer", "Oct 2026",
              media(V + "wild-font-finder.mp4", 1006, 566, kind="video", alt="Wild Font Finder app on a phone"), True)
 home += card(4, "Lunar Gala", "Reshaping the direction of photography of the largest fashion organization in Pennsylvania",
-             "Director of Photo", "Aug 2024-May 2026",
+             "Director of Photography", "Aug 2024-May 2026",
              media(V + "lunar-gala-thumbnail.mp4", 1006, 566, kind="video", alt="Lunar Gala runway"), True, sub_w=716, last=True, two_line=True)
 home += """
 </main>
@@ -127,8 +127,13 @@ write("index.html", home)
 about = head("About — Erin Hsu", "So, why is Erin Hsu hungry?", 947)
 about += nav(1)
 about += f"""
-{media(I + "about-erin.jpg", 431, 607, 195, 160, alt="Erin holding a knife, about to cut a cake she made")}
-<p class="ts-section-cat" style="position:absolute;left:195px;top:781px;width:431px">Me holding a knife, about to cut a cake I made</p>
+<div class="carousel" data-carousel aria-roledescription="carousel" aria-label="Photos of Erin" style="position:absolute;left:195px;top:160px;width:461px;height:685px">
+  <div class="carousel-track">
+    <figure class="carousel-slide"><div class="media" style="width:461px;height:649px"><img src="{I}about-erin.jpg" alt="Erin holding a knife, about to cut a cake she made"></div><figcaption class="ts-section-cat" style="margin-top:14px">Me holding a knife, about to cut a cake I made</figcaption></figure>
+    <figure class="carousel-slide"><div class="media" style="width:461px;height:649px"><img src="{I}about-eating.jpg" alt="Erin biting into a bone at her birthday dinner" loading="lazy"></div><figcaption class="ts-section-cat" style="margin-top:14px">Proof of my hunger, from my 21st birthday dinner</figcaption></figure>
+    <figure class="carousel-slide"><div class="media" style="width:461px;height:649px"><img src="{I}about-brothers.jpg" alt="Erin and her two brothers in the snow" loading="lazy"></div><figcaption class="ts-section-cat" style="margin-top:14px">Me and my two brothers, you’ll never guess our age order</figcaption></figure>
+  </div>
+</div>
 
 <h1 class="ts-cs-head" data-top-after style="position:absolute;left:771px;top:220px;width:546px">So, why is Erin Hsu hungry?</h1>
 <div class="hl" data-sweep style="left:1055px;top:356px;width:262px;height:16px"></div>
@@ -142,23 +147,24 @@ about += foot(947, mobile=mobile.about())
 write("about/index.html", about)
 
 # ============================================================== PLAY
-cols = [
-    (195, 318, [424, 424, 212, 222.5]),
-    (543, 201, [268.9, 268, 269.8, 287]),
-    (774, 320, [213, 99.8, 241.6, 347.9, 165.6]),
-    (1124, 201, [186, 281.4, 310, 260.9, 268]),
-]
-play = head("Play — Erin Hsu", "Paintings, photography, illustration and other things Erin makes for fun.", 1706)
+# Nov 30: full-quality photos, shown uncropped; each piece goes into the shortest of the 4 Figma columns.
+PLAY = json.load(open(os.path.join(os.path.dirname(__file__), "play.json")))
+COLS = [(195, 318), (543, 201), (774, 320), (1124, 201)]
+col_items, col_h = [[] for _ in COLS], [0.0] * 4
+for p in PLAY:
+    c = min(range(4), key=lambda k: col_h[k] + COLS[k][1] * p["h"] / p["w"])
+    h = round(COLS[c][1] * p["h"] / p["w"], 1)
+    col_items[c].append((p, h)); col_h[c] += h + 30
+PLAY_H = int(160 + max(col_h) - 30 + 120 + 72)
+play = head("Play — Erin Hsu", "Paintings, photography, illustration and other things Erin makes for fun.", PLAY_H)
 play += nav(2)
 play += '<div data-top-after style="position:absolute;left:0;top:120px;width:1px;height:1px"></div>\n'
-n = 0
-for x, w, hs in cols:
+for (x, w), items in zip(COLS, col_items):
     play += f'<div style="position:absolute;left:{x}px;top:160px;width:{w}px;display:flex;flex-direction:column;gap:30px">\n'
-    for h in hs:
-        n += 1
-        play += "  " + media(f"{I}play/{n:02d}.webp", w, h, alt="").replace('class="media"', 'class="media" data-hold', 1) + "\n"
+    for p, h in items:
+        play += "  " + media(f"{I}play/{p['n']:02d}.webp", w, h, alt=p["alt"]).replace('class="media"', 'class="media" data-hold', 1) + "\n"
     play += "</div>\n"
-play += foot(1706, mobile=mobile.play())
+play += foot(PLAY_H, mobile=mobile.play())
 write("play/index.html", play)
 
 # ============================================================== RESUME

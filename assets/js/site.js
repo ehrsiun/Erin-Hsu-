@@ -140,6 +140,27 @@
     else if (io) io.observe(el); else el.__go();
   });
 
+  // About carousel: slides along on its own every few seconds; hover pauses it, a click/tap moves it on
+  $$("[data-carousel]").forEach((root) => {
+    const track = $(".carousel-track", root);
+    const n = track.children.length;
+    if (n < 2) return;
+    track.appendChild(track.children[0].cloneNode(true)); // lets the last slide roll straight into the first
+    track.lastElementChild.setAttribute("aria-hidden", "true");
+    let i = 0, timer = 0, paused = false;
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const go = (k) => {
+      i = k;
+      track.style.transform = `translateX(${-100 * i}%)`;
+      if (i === n) setTimeout(() => { track.classList.add("jump"); i = 0; track.style.transform = "translateX(0)"; void track.offsetWidth; track.classList.remove("jump"); }, 950);
+    };
+    const tick = () => { clearTimeout(timer); timer = setTimeout(() => { if (!paused && !document.hidden) go(i + 1); tick(); }, 3800); };
+    root.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") paused = true; });
+    root.addEventListener("pointerleave", () => { paused = false; });
+    root.addEventListener("click", () => { if (i < n) { go(i + 1); tick(); } });
+    if (!reduce) tick();
+  });
+
   // mobile highlights: a lime marker sweeps in under the words when they scroll into view
   $$(".mark").forEach((el) => {
     if (el.dataset.sweep === "load") setTimeout(() => el.classList.add("on"), 300);

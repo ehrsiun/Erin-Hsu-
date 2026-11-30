@@ -15,8 +15,22 @@ PAGE_H = 18729  # Figma frame height (Nov 30 layout)
 LIFT = 80  # Nov 30 (2nd pass): every case-study block sits 80px higher in Figma
 
 
+# Nov 30 (3rd pass): Section Category is 16px with the header 26px below it (was 31), so every section
+# sits 5px higher than the one before; Design System and Motion also each tighten by 12px.
+SEC_LABELS = [1058, 3302, 3734, 4297, 5358, 6854, 7929, 9447, 11021, 13055, 16458, 18154]
+
+
+def shift(y):
+    s = LIFT + 5 * sum(1 for L in SEC_LABELS if y > L)
+    if y >= 11152:
+        s += 12
+    if y >= 13186:
+        s += 12
+    return s
+
+
 def at(x, y, w=None, h=None, extra=""):
-    y = round(y - LIFT, 1)
+    y = round(y - shift(y), 1)
     st = f"position:absolute;left:{x}px;top:{y}px;"
     if w is not None:
         st += f"width:{w}px;"
@@ -62,21 +76,21 @@ def RULE(y, w=776, x=426):
     return f'<div class="rule" style="{at(x, y, w)}"></div>\n'
 
 
-def SECTION(id_, y, label, statement, hl=None, w=776):
+def SECTION(id_, y, label, statement, hl=None, w=776, gap=31):
     """Section Category label, then the Section Header statement 31px below it (Figma type system)."""
     out = f'<span id="{id_}" class="anchor" style="{at(426, y)}"></span>\n'
     out += P(426, y, 776, "ts-section-cat", label)
     if hl:
         out += HL(*hl)
-    out += P(426, y + 31, w, "ts-section-header over", statement, tag="h2")
+    out += P(426, y + gap, w, "ts-section-header over", statement, tag="h2")
     return out
 
 
-TOC = [("overview", "Overview", 0, 0), ("context", "Context &amp; Constraints", 36, 0), ("concept", "Concept", 72, 0),
-       ("pitch-1", "1st Pitch", 108, 0), ("mvp", "MVP Testing", 144, 0), ("pitch-2", "2nd Pitch", 180, 0),
-       ("solo", "Solo Designing", 216, 0), ("character", "Character design", 252, 20),
-       ("system", "Design system", 288, 20), ("motion", "Motion &amp; Animation", 324, 20),
-       ("final", "Final Overview", 360, 0), ("reflections", "Reflections", 396, 0)]
+TOC = [("overview", "Overview", 0, 0), ("context", "Context &amp; Constraints", 32, 0), ("concept", "Concept", 64, 0),
+       ("pitch-1", "1st Pitch", 96, 0), ("mvp", "MVP Testing", 128, 0), ("pitch-2", "2nd Pitch", 160, 0),
+       ("solo", "Solo Designing", 192, 0), ("character", "Character design", 224, 20),
+       ("system", "Design system", 256, 20), ("motion", "Motion &amp; Animation", 288, 20),
+       ("final", "Final Overview", 320, 0), ("reflections", "Reflections", 352, 0)]
 
 PROTO = "https://go-tgt.vercel.app"
 
@@ -94,7 +108,7 @@ def build():
       <span class="toc-dot" aria-hidden="true" style="position:absolute;left:-24px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--deep)"></span>
       {toc}
     </nav>
-    <div class="picker" role="group" aria-label="Pick a cursor: stamp a smiley, stamp a frown, or the normal cursor" style="position:absolute;left:0;top:620px">
+    <div class="picker" role="group" aria-label="Pick a cursor: stamp a smiley, stamp a frown, or the normal cursor" style="position:absolute;left:0;top:580px">
       <button data-mode="smile" aria-label="Smiley stamp" style="left:81px;top:1px;width:41.5px;height:26.9px" data-face="smile"></button>
       <button data-mode="frown" aria-label="Frowny stamp" style="left:150px;top:0;width:41.8px;height:35.2px" data-face="frown"></button>
       <button data-mode="ball" aria-label="Normal cursor" class="ball-opt" style="left:218px;top:0;width:33px;height:33px"></button>
@@ -148,7 +162,7 @@ def build():
     m += RULE(4217)
 
     # ---------------- 1st Pitch
-    m += SECTION("pitch-1", 4297, "1st Pitch", "Introducing... Shared Solitude")
+    m += SECTION("pitch-1", 4297, "1st Pitch", "Introducing... Shared Solitude", gap=37)
     m += IMG(I + "pitch-slides.png", 426, 4398, 776, 689, alt="Shared Solitude pitch slides: research, problem, solution, storyboard, MVP, existing services", fit="fill")
     m += P(426, 5147, 776, "ts-emphasis", "Class vote... Tied for 1st!", extra="text-align:center;")
     m += DOODLE("doodle-smile.svg", 950.9, 5169.5, 43.5, 28.3)
@@ -263,9 +277,9 @@ def build():
     paras = ["GoTgt was created for the purpose of winning, yet that ended up catapulting a journey in product thinking &amp; design that I have never been so invested in. Finding a real problem space that I genuinely cared about in the beginning made every step of this process not just more intentional, but easy.",
              "To be very honest, a lot of the courses at CMU within HCI are not very design focused, and I was once again disappointed when there was no opportunity to learn how to “properly” do the product designing.",
              "However, this project showed me that I am more than capable of applying my skills across disciplines as long as I actually sit down to do it. The entire design section of the project was done on my own, and it was probably the first time I felt actually connected to a product design work.",
-             "And I am not yet done.",
+             '<span class="strong">And I am not yet done.</span>',
              "From here, I have been thinking about taking it another step further to fully develop this app with the help of a engineering friend. I’m all about asking the “whys” and “why nots” and if this is genuinely a product that I believe in, which it has since the beginning, why shouldn’t it be a real solution that touches people’s lives?"]
-    m += (f'<div class="ts-body" style="{at(426, 18249, 776)}display:flex;flex-direction:column;gap:20px">'
+    m += (f'<div class="ts-body" style="{at(426, 18249, 776)}display:flex;flex-direction:column;gap:12px">'
           + "".join(f"<p>{t}</p>" for t in paras) + "</div>\n")
 
     h += f'<main>\n{m}</main>\n'

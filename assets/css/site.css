@@ -262,7 +262,7 @@ em, .it { font-style: italic; }
 
 /* ---------- Figma type system (Nov 30) ---------- */
 .ts-section-header  { font-family: var(--serif); font-weight: 400; font-size: 24px; line-height: 32px; letter-spacing: -0.01em; color: var(--ink); }
-.ts-section-cat     { font-family: var(--serif); font-weight: 300; font-style: italic; font-size: 20px; line-height: 27px; letter-spacing: -0.01em; color: var(--ink); }
+.ts-section-cat     { font-family: var(--serif); font-weight: 300; font-style: italic; font-size: 16px; line-height: 22px; letter-spacing: -0.01em; color: var(--ink); }
 .ts-body            { font-family: var(--sans); font-weight: 300; font-size: 16px; line-height: 20px; letter-spacing: -0.01em; color: var(--muted); }
 .ts-body-bold       { font-family: var(--sans); font-weight: 400; font-size: 16px; line-height: 20px; letter-spacing: -0.01em; color: var(--ink); }
 .ts-body-tiny       { font-family: var(--sans); font-weight: 300; font-size: 12px; line-height: 20px; letter-spacing: -0.01em; color: #6E6E6E; }
@@ -277,3 +277,11 @@ em, .it { font-style: italic; }
 .ts-title { font-family: var(--serif); font-weight: 400; font-size: 40px; line-height: 80px; letter-spacing: -0.01em; color: var(--ink); }
 .toc a.ts-body { color: var(--muted); }
 .toc a.ts-body.on { font-weight: 400; color: var(--ink); }
+
+/* ---------- About: auto-moving photo carousel ---------- */
+.carousel { overflow: hidden; cursor: pointer; }
+.carousel-track { display: flex; width: 100%; will-change: transform; transition: transform .9s cubic-bezier(.2, .9, .25, 1.12); }
+.carousel-track.jump { transition: none; }
+.carousel-slide { flex: 0 0 100%; margin: 0; }
+.m-carousel .carousel-slide .m-media { width: 100%; }
+@media (prefers-reduced-motion: reduce) { .carousel-track { transition: none; } }
