@@ -79,11 +79,11 @@ def card(i, title, sub, role, date, media_html, soon, sub_w=578, last=False, two
 home = head("Erin Hsu — visual experience designer",
             "Erin Hsu is a product designer studying Human-Computer Interaction, Design & Art at Carnegie Mellon University.",
             4353)
-home += nav(0, left=1031)
-home += """<div class="hl" data-sweep="load" style="left:300px;top:101px;width:210px;height:32px"></div>
-<h1 class="t-display over" data-top-after style="position:absolute;left:80px;top:60px;white-space:nowrap">Erin Hsu is hungry.</h1>
+home += nav(0)
+home += """<div class="hl" data-sweep="load" style="left:259px;top:101px;width:176px;height:26px"></div>
+<h1 class="ts-title over" data-top-after style="position:absolute;left:80px;top:60px;white-space:nowrap">Erin Hsu is hungry.</h1>
 
-<aside style="position:absolute;left:0;top:113px;width:396px;height:4240px">
+<aside style="position:absolute;left:0;top:93px;width:396px;height:4260px">
   <!-- Figma "Frame 45": scrolls up with the page, then stays put once it reaches the top -->
   <div class="side-fixed" style="position:sticky;top:0;height:var(--vhd)">
     <div class="ts-body" style="position:absolute;left:80px;top:82px;width:308px">
@@ -92,9 +92,9 @@ home += """<div class="hl" data-sweep="load" style="left:300px;top:101px;width:2
       <p style="margin-top:20px">But most of the time, I am just <a href="/about/" class="link ts-link">hungry...</a></p>
     </div>
     <div class="picker" role="group" aria-label="Pick a cursor: stamp a smiley, stamp a frown, or the normal cursor" style="position:absolute;left:0;top:0">
-      <button data-mode="smile" aria-label="Smiley stamp" style="left:81px;top:409px;width:41.5px;height:26.9px" data-face="smile"></button>
-      <button data-mode="frown" aria-label="Frowny stamp" style="left:150px;top:408px;width:41.8px;height:35.2px" data-face="frown"></button>
-      <button data-mode="ball" aria-label="Normal cursor" class="ball-opt" style="left:218px;top:408px;width:33px;height:33px"></button>
+      <button data-mode="smile" aria-label="Smiley stamp" style="left:81px;top:429px;width:41.5px;height:26.9px" data-face="smile"></button>
+      <button data-mode="frown" aria-label="Frowny stamp" style="left:150px;top:428px;width:41.8px;height:35.2px" data-face="frown"></button>
+      <button data-mode="ball" aria-label="Normal cursor" class="ball-opt" style="left:218px;top:428px;width:33px;height:33px"></button>
     </div>
     <nav class="t-nav side-nav reveal" aria-label="More" style="position:absolute;left:0;top:calc(var(--vhd) - 63px);width:396px;height:20px">
       <a href="/about/" style="position:absolute;left:80px">About</a>
@@ -104,11 +104,11 @@ home += """<div class="hl" data-sweep="load" style="left:300px;top:101px;width:2
   </div>
 </aside>
 
-<main style="position:absolute;left:426px;top:200px;width:1006px;display:flex;flex-direction:column;gap:80px">"""
+<main style="position:absolute;left:426px;top:180px;width:1006px;display:flex;flex-direction:column;gap:80px">"""
 home += card(0, "GoTgt", "Designing spontaneous connection within busy routines", "Lead Designer", "Jan-May 2026",
              media(V + "gotgt-wordmark-motion.mp4", 1006, 616, kind="video", alt="GoTgt wordmark animation"), False)
 home += card(1, "School of Fish", "Making attendance feel like a game worth playing", "Product Designer", "April 2026",
-             media(I + "school-of-fish-thumb.png", 1006, 566, alt="School of Fish"), True)
+             media(V + "school-of-fish.mp4", 1006, 566, kind="video", alt="School of Fish"), True)
 home += card(2, "Omokagé", "Creating the visual identity of a SF &amp; Japanese fine dining restaurant", "Solo Brand Designer", "Sept-Nov 2026",
              media(I + "omokage-thumb.jpg", 1006, 566, alt="Omokagé Instagram profile and post mockups"), True, sub_w=663)
 home += card(3, "Wild Font Finder", "Whimsical tool for designers to collect fonts in the wild", "Solo Designer", "Oct 2026",
@@ -124,23 +124,21 @@ home += foot(4353, raised=True, mobile=mobile.home())
 write("index.html", home)
 
 # ============================================================== ABOUT
-about = head("About — Erin Hsu", "So, why is Erin Hsu hungry?", 1104)
+about = head("About — Erin Hsu", "So, why is Erin Hsu hungry?", 947)
 about += nav(1)
 about += f"""
-{media(I + "about-erin.jpg", 491, 691, 165, 200, alt="Erin holding a knife, about to cut a cake she made")}
-<p class="t-label ink" style="position:absolute;left:165px;top:905px;width:491px">Me holding a knife, about to cut a cake I made</p>
+{media(I + "about-erin.jpg", 431, 607, 195, 160, alt="Erin holding a knife, about to cut a cake she made")}
+<p class="ts-section-cat" style="position:absolute;left:195px;top:781px;width:431px">Me holding a knife, about to cut a cake I made</p>
 
-<div style="position:absolute;left:741px;top:200px;width:576px">
-  <h1 class="t-h2" data-top-after>So, why is Erin Hsu hungry?</h1>
-  <p class="t-24l ink" style="position:absolute;left:0;top:64px;width:576px">I am a designer who leads with hunger. I see inefficiency &amp; incompetency in everything &amp; want it to be better. And then I think, <em>what is stopping me from making that happen?</em></p>
-</div>
-<div class="t-20l about-copy" style="position:absolute;left:741px;top:464px;width:576px">
-  <p style="position:absolute;left:0;top:0">I use hunger as the primary way to describe myself because nothing else quite captures who I am so holistically. Yes, I am literally hungry in the sense that I am always eating &amp; cooking, but the very same ambition I have for food spans into the other areas of interest in my life, especially my work.</p>
-  <p style="position:absolute;left:0;top:155px">I get hungry where there is friction to resolve and systems to string together. Where there is potential for clarity, whimsy, or efficiency, there is me, hungry, greedy, gluttonous to make it happen.</p>
-  <p style="position:absolute;left:0;top:285px">Please note that while I am greedy, my core values stem from <span class="strong">empathy &amp; curiosity</span>. As much as I care about pushing beyond the limits, I care equally as much for how I get there. I believe it would be pointless to be hungry without also carefully making effort to understand &amp; connect with the peers, users, humans, involved.</p>
-</div>
+<h1 class="ts-cs-head" data-top-after style="position:absolute;left:771px;top:220px;width:546px">So, why is Erin Hsu hungry?</h1>
+<div class="hl" data-sweep style="left:1055px;top:356px;width:262px;height:16px"></div>
+<div class="hl" data-sweep style="left:778px;top:388px;width:215px;height:16px"></div>
+<p class="over" style="position:absolute;left:771px;top:276px;width:546px;font-family:var(--sans);font-weight:300;font-size:24px;line-height:32px;letter-spacing:-0.01em;color:var(--ink)">I am a designer who leads with hunger. I see inefficiency &amp; incompetency in everything &amp; want it to be better. And then I think, what is stopping me from making that happen?</p>
+<p class="ts-body" style="position:absolute;left:771px;top:484px;width:546px">I use hunger as the primary way to describe myself because nothing else quite captures who I am so holistically. Yes, I am literally hungry in the sense that I am always eating &amp; cooking, but the very same ambition I have for food spans into the other areas of interest in my life, especially my work.</p>
+<p class="ts-body" style="position:absolute;left:771px;top:594px;width:546px">I get hungry where there is friction to resolve and systems to string together. Where there is potential for clarity, whimsy, or efficiency, there is me, hungry, greedy, gluttonous to make it happen.</p>
+<p class="ts-body" style="position:absolute;left:771px;top:684px;width:546px">Please note that while I am greedy, my core values stem from <span class="strong">empathy &amp; curiosity</span>. As much as I care about pushing beyond the limits, I care equally as much for how I get there. I believe it would be pointless to be hungry without also carefully making effort to understand &amp; connect with the peers, users, humans, involved.</p>
 """
-about += foot(1104, mobile=mobile.about())
+about += foot(947, mobile=mobile.about())
 write("about/index.html", about)
 
 # ============================================================== PLAY
@@ -155,7 +153,7 @@ play += nav(2)
 play += '<div data-top-after style="position:absolute;left:0;top:120px;width:1px;height:1px"></div>\n'
 n = 0
 for x, w, hs in cols:
-    play += f'<div style="position:absolute;left:{x}px;top:200px;width:{w}px;display:flex;flex-direction:column;gap:30px">\n'
+    play += f'<div style="position:absolute;left:{x}px;top:160px;width:{w}px;display:flex;flex-direction:column;gap:30px">\n'
     for h in hs:
         n += 1
         play += "  " + media(f"{I}play/{n:02d}.webp", w, h, alt="").replace('class="media"', 'class="media" data-hold', 1) + "\n"
@@ -185,7 +183,7 @@ resume += nav(3)
 def R(x, y, w, cls, text, h=None):
     """One text block at its exact Figma position on the Resume frame (Nov 30 layout)."""
     fh = f' data-fh="{h}"' if h else ""
-    y -= 42  # Nov 30: the grid starts 42px higher
+    y -= 82  # Nov 30: the grid starts 82px higher than the original layout
     return f'<p class="{cls}"{fh} style="position:absolute;left:{x}px;top:{y}px;width:{w}px">{text}</p>\n'
 
 

@@ -8,7 +8,7 @@ I = "/assets/img/"
 S = "/assets/svg/"
 G = "/assets/gif/"
 
-BACK = ('<svg width="28" height="20" viewBox="0 0 42 30" fill="none" aria-hidden="true"><path d="M40 16.7C41.1 16.7 42 15.8 42 14.7C42 13.6 41.1 12.7 40 12.7V14.7V16.7ZM40 14.7V12.7L2 12.7V14.7V16.7L40 16.7V14.7ZM0.6 13.3C-0.2 14.1 -0.2 15.4 0.6 16.1L13.3 28.9C14.1 29.7 15.4 29.7 16.1 28.9C16.9 28.1 16.9 26.8 16.1 26L4.8 14.7L16.1 3.4C16.9 2.6 16.9 1.4 16.1 0.6C15.4 -0.2 14.1 -0.2 13.3 0.6L0.6 13.3Z" fill="#DDF396"/></svg>')
+BACK = ('<svg width="28" height="20" viewBox="0 0 42 30" fill="none" aria-hidden="true"><path d="M40 16.7C41.1 16.7 42 15.8 42 14.7C42 13.6 41.1 12.7 40 12.7V14.7V16.7ZM40 14.7V12.7L2 12.7V14.7V16.7L40 16.7V14.7ZM0.6 13.3C-0.2 14.1 -0.2 15.4 0.6 16.1L13.3 28.9C14.1 29.7 15.4 29.7 16.1 28.9C16.9 28.1 16.9 26.8 16.1 26L4.8 14.7L16.1 3.4C16.9 2.6 16.9 1.4 16.1 0.6C15.4 -0.2 14.1 -0.2 13.3 0.6L0.6 13.3Z" fill="#84AC00"/></svg>')
 
 B = lambda s: f'<span class="strong">{s}</span>'
 
@@ -65,7 +65,7 @@ def home():
             + card("GoTgt", "Designing spontaneous connection within busy routines", "Lead Designer", "Jan-May 2026",
                    vid("gotgt-wordmark-motion", "1006/616", "GoTgt wordmark animation"), False)
             + card("School of Fish", "Making attendance feel like a game worth playing", "Product Designer", "April 2026",
-                   img(I + "school-of-fish-thumb.png", "School of Fish", ' style="aspect-ratio:1006/566"'), True)
+                   vid("school-of-fish", "1006/566", "School of Fish"), True)
             + card("Omokagé", "Creating the visual identity of a SF &amp; Japanese fine dining restaurant", "Solo Brand Designer", "Sept-Nov 2026",
                    img(I + "omokage-thumb.jpg", "Omokagé Instagram mockups", ' style="aspect-ratio:1006/566"'), True)
             + card("Wild Font Finder", "Whimsical tool for designers to collect fonts in the wild", "Solo Designer", "Oct 2026",
@@ -78,10 +78,10 @@ def home():
 # ============================================================== ABOUT
 def about():
     return (nav(1) + f"""<div class="m-gap32"></div>
-{img(I + "about-erin.jpg", "Erin holding a knife, about to cut a cake she made", ' style="aspect-ratio:491/691"')}
+{img(I + "about-erin.jpg", "Erin holding a knife, about to cut a cake she made", ' style="aspect-ratio:431/607"')}
 <p class="m-caption">Me holding a knife, about to cut a cake I made</p>
 <h1 class="m-h1" data-top-after>So, why is Erin Hsu hungry?</h1>
-<p class="m-lead">I am a designer who leads with hunger. I see inefficiency &amp; incompetency in everything &amp; want it to be better. And then I think, <em>what is stopping me from making that happen?</em></p>
+<p class="m-lead">I am a designer who leads with hunger. I see inefficiency &amp; incompetency in everything &amp; want it to be better. And then I think, what is stopping me from making that happen?</p>
 <div class="m-body m-body-15">
   <p>I use hunger as the primary way to describe myself because nothing else quite captures who I am so holistically. Yes, I am literally hungry in the sense that I am always eating &amp; cooking, but the very same ambition I have for food spans into the other areas of interest in my life, especially my work.</p>
   <p>I get hungry where there is friction to resolve and systems to string together. Where there is potential for clarity, whimsy, or efficiency, there is me, hungry, greedy, gluttonous to make it happen.</p>

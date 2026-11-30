@@ -12,7 +12,11 @@ G = "/assets/gif/"
 PAGE_H = 18729  # Figma frame height (Nov 30 layout)
 
 
+LIFT = 80  # Nov 30 (2nd pass): every case-study block sits 80px higher in Figma
+
+
 def at(x, y, w=None, h=None, extra=""):
+    y = round(y - LIFT, 1)
     st = f"position:absolute;left:{x}px;top:{y}px;"
     if w is not None:
         st += f"width:{w}px;"
@@ -81,16 +85,16 @@ def build():
     h = head("GoTgt — Erin Hsu", "Designing spontaneous connection within busy routines. A case study by Erin Hsu.", PAGE_H)
 
     # ---------------- sticky sidebar: back arrow + contents + stamp picker (no top nav on case studies)
-    toc = "".join(f'<a href="#{i}" class="t-nav" style="position:absolute;left:{ind}px;top:{y}px;white-space:nowrap">{t}</a>'
+    toc = "".join(f'<a href="#{i}" class="ts-body" style="position:absolute;left:{ind}px;top:{y}px;white-space:nowrap">{t}</a>'
                   for i, t, y, ind in TOC)
     h += f"""<aside style="position:absolute;left:0;top:0;width:280px;height:{PAGE_H}px">
   <div style="position:sticky;top:0;height:var(--vhd)">
-    <a href="/" data-nav aria-label="Back to work" class="back" style="position:absolute;left:54px;top:145px;width:42px;height:29.5px"><img src="{S}back.svg" alt="" style="width:100%;height:100%"></a>
-    <nav class="toc" aria-label="Contents" style="position:absolute;left:80px;top:240px;width:200px;height:420px">
+    <a href="/" data-nav aria-label="Back to work" class="back" style="position:absolute;left:54px;top:66px;width:42px;height:29.5px"><img src="{S}back.svg" alt="" style="width:100%;height:100%"></a>
+    <nav class="toc" aria-label="Contents" style="position:absolute;left:80px;top:161px;width:200px;height:420px">
       <span class="toc-dot" aria-hidden="true" style="position:absolute;left:-24px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--deep)"></span>
       {toc}
     </nav>
-    <div class="picker" role="group" aria-label="Pick a cursor: stamp a smiley, stamp a frown, or the normal cursor" style="position:absolute;left:0;top:700px">
+    <div class="picker" role="group" aria-label="Pick a cursor: stamp a smiley, stamp a frown, or the normal cursor" style="position:absolute;left:0;top:620px">
       <button data-mode="smile" aria-label="Smiley stamp" style="left:81px;top:1px;width:41.5px;height:26.9px" data-face="smile"></button>
       <button data-mode="frown" aria-label="Frowny stamp" style="left:150px;top:0;width:41.8px;height:35.2px" data-face="frown"></button>
       <button data-mode="ball" aria-label="Normal cursor" class="ball-opt" style="left:218px;top:0;width:33px;height:33px"></button>
