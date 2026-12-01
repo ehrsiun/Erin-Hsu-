@@ -96,7 +96,7 @@ def about():
 <div class="m-body m-body-15">
   <p>I use hunger as the primary way to describe myself because nothing else quite captures who I am so holistically. Yes, I am literally hungry in the sense that I am always eating &amp; cooking, but the very same ambition I have for food spans into the other areas of interest in my life, especially my work.</p>
   <p>I get hungry where there is friction to resolve and systems to string together. Where there is potential for clarity, whimsy, or efficiency, there is me, hungry, greedy, gluttonous to make it happen.</p>
-  <p>Please note that while I am hungry, my core values stem from {B("empathy &amp; curiosity")}. As much as I care about pushing beyond the limits, I care equally as much for how I get there. I believe it would be pointless to be ambitious without also carefully making effort to understand &amp; connect with the peers, users, humans, involved.</p>
+  <p>Please note that while I am hungry, my core values stem from empathy &amp; curiosity. As much as I care about pushing beyond the limits, I care equally as much for how I get there. {B("I believe it would be pointless to be ambitious without also carefully making effort to understand &amp; connect with the peers, users, humans, involved.")}</p>
 </div>
 """ + FOOT)
 
