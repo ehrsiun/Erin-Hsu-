@@ -250,48 +250,119 @@
   let rt = 0;
   addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(drawAll, 120); });
 
-  // ------------------------------------------------------------------ green annotations spring in
-  // Brand motion = the site spring. As each doodle scrolls into view, arrows spring in along the way they
-  // point (starting a little behind and catching up past their spot), faces pop in like a stamp.
-  // To give a new doodle a direction, add it to DOODLE_DIR (by file name) or put data-move="..." on it.
-  const DOODLE_DIR = {
-    "steps": "right", "steps2": "right",          // hops left -> right, arrowhead at the right
-    "curl1": "down-left", "curl2": "down-left", "curl3": "down-left",   // curls round to point down-left
-    "loop": "down", "loop-arrow": "down-right",   // the spiral runs down the list, last loop turns right
-    "bigarrow": "down",                           // phone version of the spiral
-    "doodle-smile": "pop", "doodle-frown": "pop",
-  };
-  const VEC = { right: [-1, 0], left: [1, 0], down: [0, -1], up: [0, 1], "down-left": [0.7, -0.7], "down-right": [-0.7, -0.7], "up-right": [-0.7, 0.7], "up-left": [0.7, 0.7] };
+  // ------------------------------------------------------------------ green annotations
+  // Lines draw themselves on along their path as they scroll into view; when a line ends in an arrow,
+  // the arrowhead pops out at the tip on the site spring. Faces pop in like a stamp.
+  // DRAW_PLAN: for doodles whose arrow piece was exported as an outline, the original Figma centerline
+  // to draw along (svg coordinates), its stroke width, where the arrow tip is, and how big the tip pop is.
+  const DRAW_PLAN = {"steps2": {"sw": 8, "draw": ["M 406.969 52.694 C 406.969 52.694 412.302 34.972 426.564 25.457 C 440.451 16.192 450.684 10.034 475.915 5.962 C 532.384 -3.153 578.031 21.219 599.292 43.806 C 604.659 49.509 608.000 59.001 608.000 59.001"], "arrow": [608.0, 59.001], "r": 40, "sort": "x"}, "loop-arrow": {"sw": 4, "draw": ["M47.3984 2C47.3984 2 30.8757 3.22005 22.0046 6.48262C13.3666 9.65944 7.62469 12.0003 3.82795 17.7722C-4.66952 30.6903 18.0532 41.1324 39.112 45.9961C44.4289 47.2241 53.2791 47.9884 53.2791 47.9884"], "arrow": [53.2791, 47.9884], "r": 19}, "curl3": {"sw": 4, "draw": ["M 4.165 2.347 C 4.165 2.347 28.548 1.036 42.006 3.504 C 55.109 5.907 63.852 7.782 70.226 14.159 C 84.490 28.432 52.658 44.973 22.481 54.448 C 14.862 56.840 2.001 59.266 2.001 59.266"], "arrow": [2.001, 59.266], "r": 19}, "bigarrow": {"sw": 5, "draw": ["M 47.898 197.646 C 47.898 197.646 31.376 198.969 22.505 202.505 C 13.867 205.949 8.125 208.487 4.328 214.744 C -4.170 228.748 18.553 240.068 39.612 245.341 C 44.929 246.672 53.779 247.501 53.779 247.501"], "arrow": [53.779, 247.501], "r": 22, "sort": "y"}};
+  const DRAWN = new Set(["steps", "steps2", "loop", "loop-arrow", "curl1", "curl2", "curl3", "bigarrow"]);
+  const NS = "http://www.w3.org/2000/svg";
+  const svgCache = {};
+  const getSvg = (src) => (svgCache[src] = svgCache[src] || fetch(src).then((r) => r.text()));
+  const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+  const tween = (ms, fn) => new Promise((done) => {
+    const t0 = performance.now();
+    const f = (now) => { const t = Math.min(1, (now - t0) / ms); fn(easeOut(t)); t < 1 ? requestAnimationFrame(f) : done(); };
+    requestAnimationFrame(f);
+  });
+  async function inlineDoodle(img, name) {
+    const txt = await getSvg(img.getAttribute("src"));
+    const svg = new DOMParser().parseFromString(txt, "image/svg+xml").documentElement;
+    svg.setAttribute("class", img.className);
+    if (img.getAttribute("style")) svg.setAttribute("style", img.getAttribute("style"));
+    svg.setAttribute("aria-hidden", "true");
+    svg.style.overflow = "visible";
+    // size like the img did: its own CSS box, keeping the artwork's proportions
+    const vb = (svg.getAttribute("viewBox") || "").split(/[\s,]+/).map(Number);
+    svg.removeAttribute("width"); svg.removeAttribute("height");
+    if (!svg.style.height && vb.length === 4) { svg.style.height = "auto"; svg.style.aspectRatio = `${vb[2]} / ${vb[3]}`; }
+    const plan = DRAW_PLAN[name];
+    let strokes = [...svg.querySelectorAll("path")].filter((p) => p.getAttribute("stroke"));
+    const outlines = [...svg.querySelectorAll("path")].filter((p) => !p.getAttribute("stroke"));
+    const first = (p) => p.getAttribute("d").match(/-?[\d.]+/g).map(Number);
+    if (plan && plan.sort === "x") strokes.sort((a, b) => first(a)[0] - first(b)[0]);
+    if (plan && plan.sort === "y") strokes.sort((a, b) => first(a)[1] - first(b)[1]);
+    const steps = strokes.map((p) => ({ path: p }));
+    let tip = null;
+    if (plan && outlines.length) {
+      const color = outlines[0].getAttribute("fill") || "#84AC00";
+      plan.draw.forEach((d) => {
+        const p = document.createElementNS(NS, "path");
+        p.setAttribute("d", d); p.setAttribute("fill", "none"); p.setAttribute("stroke", color);
+        p.setAttribute("stroke-width", plan.sw); p.setAttribute("stroke-linecap", "round");
+        svg.appendChild(p);
+        steps.push({ path: p, temp: true });
+      });
+      // the arrowhead = the real outline, seen only inside a small circle round the tip, popped from the tip
+      const id = "tip" + Math.random().toString(36).slice(2, 8);
+      const cp = document.createElementNS(NS, "clipPath"); cp.id = id;
+      const circ = document.createElementNS(NS, "circle");
+      circ.setAttribute("cx", plan.arrow[0]); circ.setAttribute("cy", plan.arrow[1]); circ.setAttribute("r", plan.r);
+      cp.appendChild(circ); svg.appendChild(cp);
+      const g = document.createElementNS(NS, "g"); g.setAttribute("clip-path", `url(#${id})`);
+      outlines.forEach((o) => g.appendChild(o.cloneNode(true)));
+      const pop = document.createElementNS(NS, "g");
+      pop.style.transformOrigin = `${plan.arrow[0]}px ${plan.arrow[1]}px`;
+      pop.style.transformBox = "view-box";
+      pop.appendChild(g); svg.appendChild(pop);
+      tip = pop;
+      outlines.forEach((o) => (o.style.opacity = "0"));
+    } else {
+      outlines.forEach((o) => (o.style.opacity = "0")); // unknown outlined piece: fades in at the end
+    }
+    steps.forEach((s) => {
+      s.len = s.path.getTotalLength();
+      s.path.style.strokeDasharray = `${s.len} ${s.len}`;
+      s.path.style.strokeDashoffset = String(s.len);
+    });
+    if (tip) tip.style.transform = "scale(0)";
+    svg.style.visibility = "";
+    img.replaceWith(svg);
+    return { svg, play: async () => {
+      for (const s of steps) {
+        await tween(Math.max(260, Math.min(700, s.len * 1.1)), (t) => (s.path.style.strokeDashoffset = String(s.len * (1 - t))));
+      }
+      if (tip) {
+        await new Promise((done) => {
+          const sp = new Spring(0, (p) => (tip.style.transform = `scale(${Math.max(0, p)})`), { k: 420, c: 18, m: 0.7 });
+          sp.set(1); setTimeout(done, 450);
+        });
+        // swap to the exact artwork
+        outlines.forEach((o) => (o.style.opacity = "1"));
+        steps.filter((s) => s.temp).forEach((s) => s.path.remove());
+        tip.remove();
+      } else {
+        outlines.forEach((o) => { o.style.transition = "opacity .3s"; o.style.opacity = "1"; });
+      }
+    } };
+  }
   const doodles = $$("img.doodle, img.m-doodle, img.m-spiral-svg");
   const dio = "IntersectionObserver" in window && !reduceMotion ? new IntersectionObserver((ents) => {
     ents.forEach((en) => { if (en.isIntersecting) { en.target.__in && en.target.__in(); dio.unobserve(en.target); } });
   }, { rootMargin: "0px 0px -12% 0px" }) : null;
   if (dio) {
-    // the spiral's loops follow each other in order
     let loopIndex = 0;
     doodles.forEach((el) => {
       const name = (el.getAttribute("src") || "").split("/").pop().replace(".svg", "");
-      const move = el.dataset.move || DOODLE_DIR[name] || "pop";
-      const delay = /^loop/.test(name) ? 90 * loopIndex++ : 0;
-      const base = el.style.transform || "";
-      const D = 28; // px the arrow travels
-      el.style.opacity = "0";
-      if (move === "pop") {
-        const rot = (Math.random() * 2 - 1) * 14;
-        const sp = new Spring(0, (p) => {
-          el.style.transform = `${base} scale(${Math.max(0, p)}) rotate(${(1 - p) * rot}deg)`;
-          el.style.opacity = String(Math.min(1, Math.max(0, p * 3)));
-        });
-        el.__in = () => setTimeout(() => sp.set(1), delay + 80);
-      } else {
-        const [dx, dy] = VEC[move] || [0, 0];
-        const sp = new Spring(0, (p) => {
-          const k = 1 - p;
-          el.style.transform = `${base} translate(${dx * D * k}px, ${dy * D * k}px) scale(${0.92 + 0.08 * p})`;
-          el.style.opacity = String(Math.min(1, Math.max(0, p * 2.5)));
-        }, { k: 220, c: 16 });
-        el.__in = () => setTimeout(() => sp.set(1), delay);
+      if (DRAWN.has(name)) {
+        const delay = /^loop/.test(name) ? 330 * loopIndex++ : 0;
+        el.style.visibility = "hidden"; // no flash of the finished drawing before it is drawn
+        inlineDoodle(el, name).then(({ svg, play }) => {
+          svg.__in = () => setTimeout(play, delay);
+          dio.observe(svg);
+        }).catch(() => (el.style.visibility = ""));
+        return;
       }
+      // faces (and anything else): pop in like a stamp
+      const rot = (Math.random() * 2 - 1) * 14;
+      const base = el.style.transform || "";
+      el.style.opacity = "0";
+      const sp = new Spring(0, (p) => {
+        el.style.transform = `${base} scale(${Math.max(0, p)}) rotate(${(1 - p) * rot}deg)`;
+        el.style.opacity = String(Math.min(1, Math.max(0, p * 3)));
+      });
+      el.__in = () => setTimeout(() => sp.set(1), 80);
       dio.observe(el);
     });
   }
@@ -322,26 +393,45 @@
     };
     addEventListener("scroll", check, { passive: true }); check();
     top.addEventListener("click", () => scrollTo({ top: 0, behavior: "smooth" }));
-    const hov = new Spring(0, (y) => (top.firstElementChild.style.transform = `translateY(${y}px)`));
-    let over = false;
-    top.addEventListener("mouseenter", () => { over = true; hov.set(-6); });
-    top.addEventListener("mouseleave", () => { over = false; hov.set(0); });
-    // click: the arrow springs up the way it points, then settles
-    top.addEventListener("click", () => { hov.v = -620; hov.set(over ? -6 : 0); });
+    coil(top.firstElementChild, "up", null, 6);
   }
 
-  // ------------------------------------------------------------------ back arrows: spring left (the way they point) on click
-  $$("a.back, a.m-back").forEach((a) => {
-    const art = a.firstElementChild;
+  // ------------------------------------------------------------------ arrow buttons: compress, then spring
+  // Press squashes the arrow back toward its tail like a coil; letting go releases it, so it shoots
+  // forward the way it points, stretches a touch and settles on the site spring.
+  function coil(art, dir, onRelease, nudge = 4) {
     if (!art) return;
-    const sp = new Spring(0, (x) => (art.style.transform = `translateX(${x}px)`));
-    a.addEventListener("mouseenter", () => sp.set(-4));
-    a.addEventListener("mouseleave", () => sp.set(0));
-    a.addEventListener("click", (e) => {
+    const up = dir === "up";
+    art.style.transformOrigin = up ? "50% 100%" : "100% 50%"; // the tail end stays put while it squashes
+    const host = art.parentElement;
+    let p = 0, h = 0;
+    const draw = () => {
+      // p < 0: squashed along its length; p > 0: launched forward and stretched. h: hover lean.
+      const along = p < 0 ? 1 + 0.38 * p : 1 + 0.12 * p;
+      const across = p < 0 ? 1 - 0.18 * p : 1 - 0.04 * p;
+      const move = (p > 0 ? 10 * p : 0) + h;
+      art.style.transform = up
+        ? `translateY(${-move}px) scale(${across}, ${along})`
+        : `translateX(${-move}px) scale(${along}, ${across})`;
+    };
+    const sp = new Spring(0, (v) => { p = v; draw(); }, { k: 380, c: 14, m: 0.7 });
+    const hv = new Spring(0, (v) => { h = v; draw(); });
+    host.addEventListener("mouseenter", () => hv.set(nudge));
+    host.addEventListener("mouseleave", () => hv.set(0));
+    let pressed = false;
+    const press = () => { pressed = true; sp.set(-1); };
+    const release = () => { if (!pressed) return; pressed = false; sp.v = 26; sp.set(0); };
+    host.addEventListener("pointerdown", (e) => { if (e.button === 0) press(); });
+    host.addEventListener("pointerup", release);
+    host.addEventListener("pointerleave", () => { if (pressed) { pressed = false; sp.set(0); } });
+    host.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { press(); setTimeout(release, 110); } });
+    if (onRelease) host.addEventListener("click", onRelease);
+  }
+  $$("a.back, a.m-back").forEach((a) => {
+    coil(a.firstElementChild, "left", (e) => {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0 || reduceMotion) return;
       e.preventDefault();
-      sp.v = -560; sp.set(0);
-      setTimeout(() => (location.href = a.href), 230);
+      setTimeout(() => (location.href = a.href), 260); // let the spring play before the page changes
     });
   });
 
