@@ -82,6 +82,11 @@ em, .it { font-style: italic; }
   z-index: 0; transform-origin: left center;
 }
 .over { position: relative; z-index: 1; }
+/* text highlights drawn by site.js: cap-height pill centred on the baseline (always fully rounded) */
+.mark-bar { position: absolute; z-index: -1; background: var(--lime); border-radius: 999px; pointer-events: none;
+            transform: scaleX(0); transform-origin: left center; transition: transform .7s cubic-bezier(.2, .9, .25, 1.15); }
+.mark-bar.on { transform: scaleX(1); }
+@media (prefers-reduced-motion: reduce) { .mark-bar { transition: none; } }
 
 /* ---------- lime divider ---------- */
 .rule { height: 2px; background: var(--lime); transform: translateY(-1px); } /* Figma lines are 0px tall with a 2px stroke centred on them */
@@ -182,9 +187,6 @@ em, .it { font-style: italic; }
   .m-nav a[aria-current]::before { content: ""; position: absolute; top: 0; left: 50%; width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50%; background: var(--deep); }
 
   .m-title { font: 400 34px/44px var(--serif); letter-spacing: -0.01em; margin: 36px 0 16px; }
-  .mark { background: linear-gradient(var(--lime), var(--lime)) no-repeat 0 82% / 0% 52%; border-radius: 12px;
-          -webkit-box-decoration-break: clone; box-decoration-break: clone; transition: background-size .7s cubic-bezier(.2, .9, .25, 1.15); }
-  .mark.on { background-size: 100% 52%; }
 
   .m-body p, .m-p { font: 300 16px/22px var(--sans); color: var(--muted); }
   .m-body p + p { margin-top: 16px; }

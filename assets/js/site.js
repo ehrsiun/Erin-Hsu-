@@ -161,11 +161,85 @@
     if (!reduce) tick();
   });
 
-  // mobile highlights: a lime marker sweeps in under the words when they scroll into view
-  $$(".mark").forEach((el) => {
-    if (el.dataset.sweep === "load") setTimeout(() => el.classList.add("on"), 300);
-    else if (io) { el.__go = () => el.classList.add("on"); io.observe(el); } else el.classList.add("on");
+  // ------------------------------------------------------------------ text highlights (.mark)
+  // One rule at every size: a lime pill whose height is the text's cap height, centred on the baseline,
+  // running from the middle of the first letter to half a letter past the last. One pill per line.
+  const capCache = {};
+  const ctx2d = document.createElement("canvas").getContext("2d");
+  function capHeight(cs) {
+    const font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    if (!(font in capCache)) {
+      ctx2d.font = font;
+      const m = ctx2d.measureText("H");
+      capCache[font] = m.actualBoundingBoxAscent || parseFloat(cs.fontSize) * 0.68;
+    }
+    return capCache[font];
+  }
+  function charRects(el) {
+    const out = [];
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    const r = document.createRange();
+    for (let n; (n = walker.nextNode()); ) {
+      for (let i = 0; i < n.length; i++) {
+        if (/\s/.test(n.data[i])) continue;
+        r.setStart(n, i); r.setEnd(n, i + 1);
+        const b = [...r.getClientRects()].find((q) => q.width > 0);
+        if (b) out.push(b);
+      }
+    }
+    return out;
+  }
+  function drawMark(el) {
+    const host = el.parentElement.closest("p, h1, h2, h3, blockquote, li, figcaption, div") || el.parentElement;
+    if (getComputedStyle(host).position === "static") host.style.position = "relative";
+    host.style.isolation = "isolate";
+    (el.__bars || []).forEach((b) => b.remove());
+    el.__bars = [];
+    const cs = getComputedStyle(el);
+    const cap = capHeight(cs);
+    // baseline: a zero-size inline-block probe sits on the baseline of the line it is on
+    const probe = document.createElement("span");
+    probe.style.cssText = "display:inline-block;width:0;height:0;vertical-align:baseline";
+    const chars = charRects(el);
+    if (!chars.length) return;
+    const lines = [];
+    chars.forEach((c) => {
+      const L = lines.find((l) => Math.abs(l.top - c.top) < c.height / 2);
+      L ? L.chars.push(c) : lines.push({ top: c.top, chars: [c] });
+    });
+    el.insertBefore(probe, el.firstChild);
+    const pb = probe.getBoundingClientRect().bottom;
+    probe.remove();
+    const baseOff = pb - chars[0].top; // baseline offset from the top of a glyph box, same on every line
+    const H = host.getBoundingClientRect();
+    lines.forEach((l, i) => {
+      const first = l.chars.reduce((a, b) => (b.left < a.left ? b : a));
+      const last = l.chars.reduce((a, b) => (b.right > a.right ? b : a));
+      const x0 = first.left + first.width / 2;
+      const x1 = last.right + last.width / 2;
+      const base = l.top + baseOff;
+      const bar = document.createElement("i");
+      bar.className = "mark-bar";
+      bar.setAttribute("aria-hidden", "true");
+      bar.style.cssText = `left:${x0 - H.left - host.clientLeft}px;top:${base - cap / 2 - H.top - host.clientTop}px;` +
+        `width:${x1 - x0}px;height:${cap}px;transition-delay:${i * 0.12}s`;
+      if (el.classList.contains("on")) bar.classList.add("on");
+      host.appendChild(bar);
+      el.__bars.push(bar);
+    });
+  }
+  const marks = $$(".mark");
+  const drawAll = () => marks.forEach((el) => { if (el.offsetParent) drawMark(el); });
+  const turnOn = (el) => { el.classList.add("on"); requestAnimationFrame(() => (el.__bars || []).forEach((b) => b.classList.add("on"))); };
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
+    drawAll();
+    marks.forEach((el) => {
+      if (el.dataset.sweep === "load") setTimeout(() => turnOn(el), 300);
+      else if (io) { el.__go = () => turnOn(el); io.observe(el); } else turnOn(el);
+    });
   });
+  let rt = 0;
+  addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(drawAll, 120); });
 
   // ------------------------------------------------------------------ videos: play only when visible
   const vids = $$("video");
