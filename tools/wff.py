@@ -3,7 +3,7 @@ hero, title block, a divider, and a note pointing to where the work lives while 
 from common import head, foot, picker
 import mobile
 
-PAGE_H = 1069
+PAGE_H = 1019  # Figma frames 7 & 8 (Nov 30 standardized)
 V = "/assets/video/"
 S = "/assets/svg/"
 
@@ -18,8 +18,12 @@ def A(href, text):
 
 
 def page(*, title, sub, desc, video, alt, role, date, meta, note, mobile_meta, mobile_note,
-         title_x=310, title_y=668, hero_h=568, rule_y=816, rule_w=1009):
-    """meta = extra lines under the date (4px gap, 20px apart), as HTML."""
+         title_x=310, title_y=668, hero_h=568):
+    """meta = extra lines under the date (4px gap, 20px apart), as HTML.
+    Standard spacing: divider 60px under the lowest line of the title block, content 80px under the divider."""
+    right_h = 44 + 20 * len(meta) if meta else 40
+    rule_y = title_y + max(68, right_h) + 60
+    note_y = rule_y + 80
     h = head(f"{title} — Erin Hsu", desc, PAGE_H)
     metas = "".join(f'<p class="ts-body" style="position:absolute;left:1116px;top:{title_y + 44 + 20 * i}px;white-space:nowrap">{m}</p>\n'
                     for i, m in enumerate(meta))
@@ -36,8 +40,8 @@ def page(*, title, sub, desc, video, alt, role, date, meta, note, mobile_meta, m
 <p class="ts-body-bold" style="position:absolute;left:1116px;top:{title_y}px;white-space:nowrap">{role}</p>
 <p class="ts-body" style="position:absolute;left:1116px;top:{title_y + 20}px;white-space:nowrap">{date}</p>
 {metas}<div data-top-after style="position:absolute;left:{title_x}px;top:{title_y}px;width:891px;height:68px;pointer-events:none"></div>
-<div class="rule" style="position:absolute;left:310px;top:{rule_y}px;width:{rule_w}px"></div>
-<p class="ts-body" style="position:absolute;left:426px;top:896px;width:638px">{note}</p>
+<div class="rule" style="position:absolute;left:310px;top:{rule_y}px;width:1009px"></div>
+<p class="ts-body" style="position:absolute;left:426px;top:{note_y}px;width:638px">{note}</p>
 </main>
 """
     h += foot(PAGE_H, mobile=mobile.simple_cs(title, sub, video, hero_h, alt, role, date, mobile_meta, mobile_note))
@@ -66,4 +70,4 @@ def build_sof():
                 mobile_meta=[f"1st Place @ {mobile.L(XHACKS, 'xHacks!')}", mobile.L(SOF_DECK, "Final pitch &amp; prototype")],
                 mobile_note=f"Please check out the {mobile.L(SOF_DECK, 'final pitch &amp; prototype')} or learn more about "
                             f"{mobile.L(XHACKS, 'xHacks 2026')} while I work on the case study! Thank you :)",
-                title_x=340, title_y=658, rule_y=802, rule_w=1006)
+                )

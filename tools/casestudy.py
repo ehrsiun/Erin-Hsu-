@@ -26,6 +26,8 @@ def shift(y):
         s += 12
     if y >= 13186:
         s += 12
+    if y >= 950:     # Nov 30 (4th pass): divider sits 60px under the header block, so everything below moves up 20
+        s += 20
     return s
 
 
@@ -122,7 +124,7 @@ def build():
     m += P(1116, 838, 200, "ts-body", "Jan-May 2026")
     m += f'<a href="{PROTO}" target="_blank" rel="noopener" class="ts-link link" style="{at(1116, 862)}white-space:nowrap">Prototype Link</a>\n'
     m += f'<div data-top-after style="{at(310, 818, 891, 85)}pointer-events:none"></div>\n'
-    m += RULE(981, 1009, 310)
+    m += RULE(966, 1009, 310)  # -> Figma 846
 
     # ---------------- Overview
     m += SECTION("overview", 1058, "Overview",
