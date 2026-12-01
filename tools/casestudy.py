@@ -121,7 +121,7 @@ def build():
     # ---------------- intro
     m += VID("gotgt-wordmark-motion", 310, 160, 1009, 618, "GoTgt wordmark animation")
     m += P(310, 818, 638, "ts-cs-head", "GoTgt", tag="h1")
-    m += P(310, 854, 638, "ts-section-cat", "Designing spontaneous connection within busy routines")
+    m += P(310, 854, 638, "ts-cs-caption", "Designing spontaneous connection within busy routines")
     m += P(1116, 818, 200, "ts-body-bold", "Lead Designer")
     m += P(1116, 838, 200, "ts-body", "Jan-May 2026")
     m += f'<a href="{PROTO}" target="_blank" rel="noopener" class="ts-link link" style="{at(1116, 866)}white-space:nowrap">Prototype Link</a>\n'

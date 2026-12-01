@@ -268,7 +268,7 @@ em, .it { font-style: italic; }
 .ts-body-tiny       { font-family: var(--sans); font-weight: 300; font-size: 12px; line-height: 20px; letter-spacing: -0.01em; color: #6E6E6E; }
 .ts-emphasis        { font-family: var(--serif); font-weight: 400; font-style: italic; font-size: 24px; line-height: 32px; letter-spacing: -0.01em; color: var(--ink); }
 .ts-cs-head         { font-family: var(--serif); font-weight: 400; font-size: 32px; line-height: 36px; letter-spacing: -0.01em; color: var(--ink); }
-.ts-cs-caption      { font-family: var(--serif); font-weight: 300; font-style: italic; font-size: 24px; line-height: 32px; letter-spacing: -0.01em; color: var(--ink); }
+.ts-cs-caption      { font-family: var(--serif); font-weight: 300; font-style: italic; font-size: 20px; line-height: 32px; letter-spacing: -0.01em; color: var(--ink); }
 .ts-cs-bold         { font-family: var(--sans); font-weight: 400; font-size: 20px; line-height: 25px; color: var(--ink); }
 .ts-cs-body         { font-family: var(--sans); font-weight: 300; font-size: 20px; line-height: 25px; color: var(--muted); }
 .ts-cs-link         { font-family: var(--sans); font-weight: 300; font-size: 20px; line-height: 25px; color: var(--deep); }

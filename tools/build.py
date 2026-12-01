@@ -55,17 +55,17 @@ def doodle(kind, x, y, w, h, svg=None):
 
 # ============================================================== HOME
 def card(i, title, sub, role, date, media_html, soon, sub_w=578, last=False, two_line=False):
-    """Home project card (Nov 30 Figma): title Section Header, subtitle Section Category, 60px to the divider, 80px gap."""
+    """Home project card (Nov 30 Figma): title Section Header, subtitle Case Study Caption, 60px to the divider, 80px gap."""
     tag = "div" if soon else "a"
     attr = ' data-soon' if soon else ' href="/work/gotgt/" data-nav'
     label = f' aria-label="{title} — case study coming soon"' if soon else ""
     return f"""
   <{tag} class="card"{attr}{label} style="display:block;width:1006px">
     {media_html}
-    <div style="position:relative;margin-top:30px;height:{90 if two_line else 58}px">
+    <div style="position:relative;margin-top:30px;height:{100 if two_line else 68}px">
       <div style="position:absolute;left:30px;top:0;width:{sub_w}px">
         <h2 class="ts-section-header">{title}</h2>
-        <p class="ts-section-cat" style="margin-top:4px">{sub}</p>
+        <p class="ts-cs-caption" style="margin-top:4px">{sub}</p>
       </div>
       <div style="position:absolute;left:806px;top:0;white-space:nowrap">
         <p class="ts-body-bold">{role}</p>
@@ -78,12 +78,12 @@ def card(i, title, sub, role, date, media_html, soon, sub_w=578, last=False, two
 
 home = head("Erin Hsu — visual experience designer",
             "Erin Hsu is a product designer studying Human-Computer Interaction, Design & Art at Carnegie Mellon University.",
-            4220)
+            4302)
 home += nav(0)
 home += """<div class="hl" data-sweep="load" style="left:259px;top:81px;width:176px;height:26px"></div>
 <h1 class="ts-title over" data-top-after style="position:absolute;left:80px;top:40px;white-space:nowrap">Erin Hsu is hungry.</h1>
 
-<aside style="position:absolute;left:0;top:73px;width:396px;height:4147px">
+<aside style="position:absolute;left:0;top:73px;width:396px;height:4229px">
   <!-- Figma "Frame 45": scrolls up with the page, then stays put once it reaches the top -->
   <div class="side-fixed" style="position:sticky;top:-20px;height:calc(var(--vhd) + 20px)">
     <div class="ts-body" style="position:absolute;left:80px;top:82px;width:308px">
@@ -115,12 +115,12 @@ home += card(3, "Wild Font Finder", "Whimsical tool for designers to collect fon
              media(V + "wild-font-finder.mp4", 1006, 566, kind="video", alt="Wild Font Finder app on a phone"), True)
 home += card(4, "Lunar Gala", "Reshaping the direction of photography of the largest fashion organization in Pennsylvania",
              "Director of Photography", "Aug 2024-May 2026",
-             media(V + "lunar-gala-thumbnail.mp4", 1006, 566, kind="video", alt="Lunar Gala runway"), True, sub_w=716)
+             media(V + "lunar-gala-thumbnail.mp4", 1006, 566, kind="video", alt="Lunar Gala runway"), True, sub_w=716, two_line=True)
 home += """
 </main>
 
 """
-home += foot(4220, raised=True, mobile=mobile.home())
+home += foot(4302, raised=True, mobile=mobile.home())
 write("index.html", home)
 
 # ============================================================== ABOUT
