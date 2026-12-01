@@ -9,8 +9,10 @@ const KINDS = new Set(["smile", "frown"]);
 const MAX_PER_PAGE = 5000;
 const MAX_PER_MINUTE = 40; // per visitor
 
-const URL_ = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
-const TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
+// Vercel names these after the prefix chosen when the store was connected (Erin's is "STAMPS_KEY").
+const env = (...names) => names.map((n) => process.env[n]).find(Boolean);
+const URL_ = env("STAMPS_KEY_KV_REST_API_URL", "KV_REST_API_URL", "UPSTASH_REDIS_REST_URL");
+const TOKEN = env("STAMPS_KEY_KV_REST_API_TOKEN", "KV_REST_API_TOKEN", "UPSTASH_REDIS_REST_TOKEN");
 
 async function redis(cmds) {
   const r = await fetch(URL_.replace(/\/$/, "") + "/pipeline", {
