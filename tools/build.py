@@ -40,7 +40,8 @@ def write(path, html):
     pre = "../" * depth
     html = html.replace('"/assets/', '"' + pre + 'assets/').replace("'/assets/", "'" + pre + "assets/")
     for a, b in [('"/about/"', 'about/index.html'), ('"/play/"', 'play/index.html'), ('"/resume/"', 'resume/index.html'),
-                 ('"/work/gotgt/"', 'work/gotgt/index.html'), ('"/"', 'index.html')]:
+                 ('"/work/gotgt/"', 'work/gotgt/index.html'),
+                 ('"/work/wild-font-finder/"', 'work/wild-font-finder/index.html'), ('"/"', 'index.html')]:
         html = html.replace('href=' + a, 'href="' + pre + b + '"')
     p = os.path.join(SITE, path)
     os.makedirs(os.path.dirname(p), exist_ok=True)
@@ -54,10 +55,10 @@ def doodle(kind, x, y, w, h, svg=None):
 
 
 # ============================================================== HOME
-def card(i, title, sub, role, date, media_html, soon, sub_w=578, last=False, two_line=False):
+def card(i, title, sub, role, date, media_html, soon, sub_w=578, last=False, two_line=False, href="/work/gotgt/"):
     """Home project card (Nov 30 Figma): title Section Header, subtitle Case Study Caption, 60px to the divider, 80px gap."""
     tag = "div" if soon else "a"
-    attr = ' data-soon' if soon else ' href="/work/gotgt/" data-nav'
+    attr = ' data-soon' if soon else f' href="{href}" data-nav'
     label = f' aria-label="{title} — case study coming soon"' if soon else ""
     return f"""
   <{tag} class="card"{attr}{label} style="display:block;width:1006px">
@@ -108,7 +109,8 @@ home += card(1, "School of Fish", "Making attendance feel like a game worth play
 home += card(2, "Omokagé", "Creating the visual identity of a SF &amp; Japanese fine dining restaurant", "Solo Brand Designer", "Sept-Nov 2026",
              media(I + "omokage-thumb.jpg", 1006, 566, alt="Omokagé Instagram profile and post mockups"), True, sub_w=663)
 home += card(3, "Wild Font Finder", "Whimsical tool for designers to collect fonts in the wild", "Solo Designer", "Oct 2026",
-             media(V + "wild-font-finder.mp4", 1006, 566, kind="video", alt="Wild Font Finder app on a phone"), True)
+             media(V + "wild-font-finder.mp4", 1006, 566, kind="video", alt="Wild Font Finder app on a phone"), False,
+             href="/work/wild-font-finder/")
 home += card(4, "Lunar Gala", "Reshaping the direction of photography of the largest fashion organization in Pennsylvania",
              "Director of Photography", "Aug 2024-May 2026",
              media(V + "lunar-gala-thumbnail.mp4", 1006, 566, kind="video", alt="Lunar Gala runway"), True, sub_w=716, two_line=True)
@@ -232,4 +234,6 @@ write("resume/index.html", resume)
 
 import casestudy  # noqa: E402  (GoTgt page lives in its own file)
 write("work/gotgt/index.html", casestudy.build())
+import wff  # noqa: E402
+write("work/wild-font-finder/index.html", wff.build())
 print("built")

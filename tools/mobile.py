@@ -39,7 +39,7 @@ def img(src, alt="", extra="", cls="m-media"):
 # ============================================================== HOME
 def home():
     def card(title, sub, role, date, media, soon):
-        tag, attr = ("div", f' data-soon aria-label="{title} — case study coming soon"') if soon else ("a", ' href="/work/gotgt/"')
+        tag, attr = ("div", f' data-soon aria-label="{title} — case study coming soon"') if soon else ("a", f' href="{soon_href[title]}"')
         return f"""<{tag} class="m-card"{attr}>
   {media}
   <h2 class="m-card-title">{title}</h2>
@@ -48,6 +48,7 @@ def home():
 </{tag}>
 <div class="m-rule"></div>
 """
+    soon_href = {"GoTgt": "/work/gotgt/", "Wild Font Finder": "/work/wild-font-finder/"}
     return (nav(0) + """<h1 class="m-title" data-top-after>Erin Hsu is <span class="mark" data-sweep="load">hungry.</span></h1>
 <div class="m-body">
   <p>Hi! I’m a product designer studying Human-Computer Interaction, Design, &amp; Art @ Carnegie Mellon University.</p>
@@ -69,7 +70,7 @@ def home():
             + card("Omokagé", "Creating the visual identity of a SF &amp; Japanese fine dining restaurant", "Solo Brand Designer", "Sept-Nov 2026",
                    img(I + "omokage-thumb.jpg", "Omokagé Instagram mockups", ' style="aspect-ratio:1006/566"'), True)
             + card("Wild Font Finder", "Whimsical tool for designers to collect fonts in the wild", "Solo Designer", "Oct 2026",
-                   vid("wild-font-finder", "1006/566", "Wild Font Finder app on a phone"), True)
+                   vid("wild-font-finder", "1006/566", "Wild Font Finder app on a phone"), False)
             + card("Lunar Gala", "Reshaping the direction of photography of the largest fashion organization in Pennsylvania",
                    "Director of Photography", "Aug 2024-May 2026", vid("lunar-gala-thumbnail", "1006/566", "Lunar Gala runway"), True)
             + "</div>\n" + FOOT)
@@ -278,3 +279,16 @@ def gotgt():
              "From here, I have been thinking about taking it another step further to fully develop this app with the help of a engineering friend. I’m all about asking the “whys” and “why nots” and if this is genuinely a product that I believe in, which it has since the beginning, why shouldn’t it be a real solution that touches people’s lives?"]
     out += sec("Reflections", "Just how far can someone take an idea they’re passionate about?", "".join(p(t) for t in paras))
     return out + FOOT
+
+
+# ============================================================== WILD FONT FINDER
+def wff(proto, note):
+    return (f'<a class="m-back" href="/" aria-label="Back to work">{BACK}</a>\n'
+            + vid("wild-font-finder", "1009/568", "Wild Font Finder app on a phone")
+            + f"""<h1 class="m-card-title" data-top-after>Wild Font Finder</h1>
+<p class="m-card-sub">Whimsical tool for designers to collect fonts in the wild</p>
+<p class="m-meta"><span class="ink">Solo Designer</span><span>Oct 2026</span></p>
+<p class="m-meta"><a class="link" href="{proto}" target="_blank" rel="noopener" style="color:var(--deep)">Prototype Link</a></p>
+<div class="m-rule"></div>
+<p class="m-p" style="margin-top:32px">{note}</p>
+""" + FOOT)
