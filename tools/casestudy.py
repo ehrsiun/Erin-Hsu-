@@ -161,7 +161,7 @@ def build():
     # ---------------- 1st Pitch
     m += SECTION("pitch-1", 4297, "1st Pitch", "Introducing... Shared Solitude", gap=37)
     m += IMG(I + "pitch-slides.png", 426, 4398, 776, 689, alt="Shared Solitude pitch slides: research, problem, solution, storyboard, MVP, existing services", fit="fill")
-    m += P(426, 5147, 776, "ts-emphasis", "Class vote... Tied for 1st!", extra="text-align:center;")
+    m += P(426, 5147, 776, "ts-emphasis", "Class vote... <span class=\"mark\">Tied for 1st!</span>", extra="text-align:center;")
     m += DOODLE("doodle-smile.svg", 950.9, 5169.5, 43.5, 28.3)
     m += RULE(5278)
 
