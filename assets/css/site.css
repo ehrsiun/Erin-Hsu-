@@ -83,7 +83,8 @@ em, .it { font-style: italic; }
 }
 .over { position: relative; z-index: 1; }
 /* text highlights drawn by site.js: cap-height pill centred on the baseline (always fully rounded) */
-.mark-bar { position: absolute; z-index: -1; background: var(--lime); border-radius: 999px; pointer-events: none;
+.mark-text { position: relative; z-index: 1; }
+.mark-bar { position: absolute; z-index: 0; background: var(--lime); border-radius: 999px; pointer-events: none;
             transform: scaleX(0); transform-origin: left center; transition: transform .7s cubic-bezier(.2, .9, .25, 1.15); }
 .mark-bar.on { transform: scaleX(1); }
 @media (prefers-reduced-motion: reduce) { .mark-bar { transition: none; } }

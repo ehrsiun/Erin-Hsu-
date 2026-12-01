@@ -193,6 +193,14 @@
     const host = el.parentElement.closest("p, h1, h2, h3, blockquote, li, figcaption, div") || el.parentElement;
     if (getComputedStyle(host).position === "static") host.style.position = "relative";
     host.style.isolation = "isolate";
+    // lift the host's text onto its own layer so the bars always sit underneath it, in every browser
+    if (!host.__lifted) {
+      const lift = document.createElement("span");
+      lift.className = "mark-text";
+      while (host.firstChild) lift.appendChild(host.firstChild);
+      host.appendChild(lift);
+      host.__lifted = true;
+    }
     (el.__bars || []).forEach((b) => b.remove());
     el.__bars = [];
     const cs = getComputedStyle(el);
@@ -225,7 +233,7 @@
       bar.style.cssText = `left:${(x0 - H.left) / z - host.clientLeft}px;top:${(base - H.top) / z - cap / 2 - host.clientTop}px;` +
         `width:${(x1 - x0) / z}px;height:${cap}px;transition-delay:${i * 0.12}s`;
       if (el.classList.contains("on")) bar.classList.add("on");
-      host.appendChild(bar);
+      host.insertBefore(bar, host.firstChild);
       el.__bars.push(bar);
     });
   }
