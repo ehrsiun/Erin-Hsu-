@@ -158,7 +158,6 @@ em, .it { font-style: italic; }
 .to-top.raised { bottom: calc(87px * var(--z)); } /* sits just above the Home bottom nav */
 .link { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: currentColor; transition: opacity .15s; }
 .link:hover { opacity: .75; }
-.back img { transition: transform .2s; }
 
 /* Home: bottom-left nav appears once the top nav has scrolled away */
 .side-nav.reveal { opacity: 0; pointer-events: none; }

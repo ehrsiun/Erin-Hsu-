@@ -250,6 +250,52 @@
   let rt = 0;
   addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(drawAll, 120); });
 
+  // ------------------------------------------------------------------ green annotations spring in
+  // Brand motion = the site spring. As each doodle scrolls into view, arrows spring in along the way they
+  // point (starting a little behind and catching up past their spot), faces pop in like a stamp.
+  // To give a new doodle a direction, add it to DOODLE_DIR (by file name) or put data-move="..." on it.
+  const DOODLE_DIR = {
+    "steps": "right", "steps2": "right",          // hops left -> right, arrowhead at the right
+    "curl1": "down-left", "curl2": "down-left", "curl3": "down-left",   // curls round to point down-left
+    "loop": "down", "loop-arrow": "down-right",   // the spiral runs down the list, last loop turns right
+    "bigarrow": "down",                           // phone version of the spiral
+    "doodle-smile": "pop", "doodle-frown": "pop",
+  };
+  const VEC = { right: [-1, 0], left: [1, 0], down: [0, -1], up: [0, 1], "down-left": [0.7, -0.7], "down-right": [-0.7, -0.7], "up-right": [-0.7, 0.7], "up-left": [0.7, 0.7] };
+  const doodles = $$("img.doodle, img.m-doodle, img.m-spiral-svg");
+  const dio = "IntersectionObserver" in window && !reduceMotion ? new IntersectionObserver((ents) => {
+    ents.forEach((en) => { if (en.isIntersecting) { en.target.__in && en.target.__in(); dio.unobserve(en.target); } });
+  }, { rootMargin: "0px 0px -12% 0px" }) : null;
+  if (dio) {
+    // the spiral's loops follow each other in order
+    let loopIndex = 0;
+    doodles.forEach((el) => {
+      const name = (el.getAttribute("src") || "").split("/").pop().replace(".svg", "");
+      const move = el.dataset.move || DOODLE_DIR[name] || "pop";
+      const delay = /^loop/.test(name) ? 90 * loopIndex++ : 0;
+      const base = el.style.transform || "";
+      const D = 28; // px the arrow travels
+      el.style.opacity = "0";
+      if (move === "pop") {
+        const rot = (Math.random() * 2 - 1) * 14;
+        const sp = new Spring(0, (p) => {
+          el.style.transform = `${base} scale(${Math.max(0, p)}) rotate(${(1 - p) * rot}deg)`;
+          el.style.opacity = String(Math.min(1, Math.max(0, p * 3)));
+        });
+        el.__in = () => setTimeout(() => sp.set(1), delay + 80);
+      } else {
+        const [dx, dy] = VEC[move] || [0, 0];
+        const sp = new Spring(0, (p) => {
+          const k = 1 - p;
+          el.style.transform = `${base} translate(${dx * D * k}px, ${dy * D * k}px) scale(${0.92 + 0.08 * p})`;
+          el.style.opacity = String(Math.min(1, Math.max(0, p * 2.5)));
+        }, { k: 220, c: 16 });
+        el.__in = () => setTimeout(() => sp.set(1), delay);
+      }
+      dio.observe(el);
+    });
+  }
+
   // ------------------------------------------------------------------ videos: play only when visible
   const vids = $$("video");
   vids.forEach((v) => { v.muted = true; v.playsInline = true; });
@@ -277,9 +323,27 @@
     addEventListener("scroll", check, { passive: true }); check();
     top.addEventListener("click", () => scrollTo({ top: 0, behavior: "smooth" }));
     const hov = new Spring(0, (y) => (top.firstElementChild.style.transform = `translateY(${y}px)`));
-    top.addEventListener("mouseenter", () => hov.set(-6));
-    top.addEventListener("mouseleave", () => hov.set(0));
+    let over = false;
+    top.addEventListener("mouseenter", () => { over = true; hov.set(-6); });
+    top.addEventListener("mouseleave", () => { over = false; hov.set(0); });
+    // click: the arrow springs up the way it points, then settles
+    top.addEventListener("click", () => { hov.v = -620; hov.set(over ? -6 : 0); });
   }
+
+  // ------------------------------------------------------------------ back arrows: spring left (the way they point) on click
+  $$("a.back, a.m-back").forEach((a) => {
+    const art = a.firstElementChild;
+    if (!art) return;
+    const sp = new Spring(0, (x) => (art.style.transform = `translateX(${x}px)`));
+    a.addEventListener("mouseenter", () => sp.set(-4));
+    a.addEventListener("mouseleave", () => sp.set(0));
+    a.addEventListener("click", (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0 || reduceMotion) return;
+      e.preventDefault();
+      sp.v = -560; sp.set(0);
+      setTimeout(() => (location.href = a.href), 230);
+    });
+  });
 
   // ------------------------------------------------------------------ case study contents: dot follows the section you're reading
   const toc = $(".toc");
