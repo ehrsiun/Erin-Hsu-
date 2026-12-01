@@ -99,11 +99,11 @@ home += """<div class="hl" data-sweep="load" style="left:259px;top:81px;width:17
   <!-- Figma "Frame 45": scrolls up with the page, then stays put once it reaches the top -->
   <div class="side-fixed" style="position:sticky;top:-20px;height:calc(var(--vhd) + 20px)">
     <div class="ts-body" style="position:absolute;left:80px;top:82px;width:308px">
-      <p>Hi! I’m a product designer studying Human-Computer Interaction, Design, &amp; Art @ Carnegie Mellon University.</p>
+      <p>Hi! I’m a product designer studying <span class="strong">Visual Experience Design</span> <span class="strong">@ Carnegie Mellon University</span> (Human-Computer Interaction, Design, &amp; Art)</p>
       <p style="margin-top:12px">I am interested in how design can translate complexity into delightful, human experiences.</p>
       <p style="margin-top:12px">But most of the time, I am just <a href="/about/" class="link ts-link">hungry...</a></p>
     </div>
-    """ + picker(80, 286) + """
+    """ + picker(80, 306) + """
     <nav class="t-nav side-nav reveal" aria-label="More" style="position:absolute;left:0;top:calc(var(--vhd) - 43px);width:396px;height:20px">
       <a href="/about/" style="position:absolute;left:80px">About</a>
       <a href="/play/" style="position:absolute;left:195px">Play</a>
@@ -150,12 +150,12 @@ about += f"""
 </div>
 
 <h1 class="ts-cs-head" data-top-after style="position:absolute;left:771px;top:140px;width:546px">So, why is Erin Hsu hungry?</h1>
-<div class="hl" data-sweep style="left:1055px;top:276px;width:262px;height:16px"></div>
+<div class="hl" data-sweep style="left:1025px;top:276px;width:262px;height:16px"></div>
 <div class="hl" data-sweep style="left:778px;top:308px;width:215px;height:16px"></div>
-<p class="over" style="position:absolute;left:771px;top:196px;width:546px;font-family:var(--sans);font-weight:300;font-size:24px;line-height:32px;letter-spacing:-0.01em;color:var(--ink)">I am a designer who leads with hunger. I see inefficiency &amp; incompetency in everything &amp; want it to be better. And then I think, what is stopping me from making that happen?</p>
+<p class="over" style="position:absolute;left:771px;top:196px;width:546px;font-family:var(--sans);font-weight:300;font-size:24px;line-height:32px;letter-spacing:-0.01em;color:var(--ink)">I am a designer who leads with hunger. I see the potential in experiences &amp; systems want it to be better. And then I think, what is stopping me from making that happen?</p>
 <p class="ts-body" style="position:absolute;left:771px;top:404px;width:546px">I use hunger as the primary way to describe myself because nothing else quite captures who I am so holistically. Yes, I am literally hungry in the sense that I am always eating &amp; cooking, but the very same ambition I have for food spans into the other areas of interest in my life, especially my work.</p>
-<p class="ts-body" style="position:absolute;left:771px;top:514px;width:546px">I get hungry where there is friction to resolve and systems to string together. Where there is potential for clarity, whimsy, or efficiency, there is me, hungry, greedy, gluttonous to make it happen.</p>
-<p class="ts-body" style="position:absolute;left:771px;top:604px;width:546px">Please note that while I am hungry, my core values stem from empathy &amp; curiosity. As much as I care about pushing beyond the limits, I care equally as much for how I get there. <span class="strong">I believe it would be pointless to be ambitious without also carefully making effort to understand &amp; connect with the peers, users, humans, involved.</span></p>
+<p class="ts-body" style="position:absolute;left:771px;top:514px;width:546px">I get hungry where there is friction to resolve and systems to string together. Where there is potential for clarity, whimsy, or efficiency, there is me, hungry, greedy, gluttonous to make it happen. This shows up in my academic journey at CMU, where my program wasn’t enough to satisfy me, and I went from pursuing 1 to 3 to graduating with my own degree altogether, specifically tailored for product and user experience design.</p>
+<p class="ts-body" style="position:absolute;left:771px;top:664px;width:546px">Please note that while I am hungry, my core values stem from empathy &amp; curiosity. As much as I care about pushing beyond the limits, I care equally as much for how I get there. <span class="strong">I believe it would be pointless to be ambitious without also carefully making effort to understand &amp; connect with the peers, users, humans, involved.</span></p>
 """
 about += foot(894, mobile=mobile.about())
 write("about/index.html", about)

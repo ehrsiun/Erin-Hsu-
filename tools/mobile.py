@@ -52,7 +52,7 @@ def home():
     soon_href = {"GoTgt": "/work/gotgt/", "Wild Font Finder": "/work/wild-font-finder/", "School of Fish": "/work/school-of-fish/"}
     return (nav(0) + """<h1 class="m-title" data-top-after>Erin Hsu is <span class="mark" data-sweep="load">hungry.</span></h1>
 <div class="m-body">
-  <p>Hi! I’m a product designer studying Human-Computer Interaction, Design, &amp; Art @ Carnegie Mellon University.</p>
+  <p>Hi! I’m a product designer studying <span class="strong">Visual Experience Design</span> <span class="strong">@ Carnegie Mellon University</span> (Human-Computer Interaction, Design, &amp; Art)</p>
   <p>I am interested in how design can translate complexity into delightful, human experiences.</p>
   <p>But most of the time, I am just <a href="/about/" class="link" style="color:var(--deep)">hungry...</a></p>
 </div>
@@ -92,10 +92,10 @@ def about():
   </div>
 </div>
 <h1 class="m-h1" data-top-after>So, why is Erin Hsu hungry?</h1>
-<p class="m-lead">I am a designer who leads with hunger. I see inefficiency &amp; incompetency in everything &amp; want it to be better. And then I think, what is stopping me from making that happen?</p>
+<p class="m-lead">I am a designer who leads with hunger. I see the potential in experiences &amp; systems want it to be better. And then I think, what is stopping me from making that happen?</p>
 <div class="m-body m-body-15">
   <p>I use hunger as the primary way to describe myself because nothing else quite captures who I am so holistically. Yes, I am literally hungry in the sense that I am always eating &amp; cooking, but the very same ambition I have for food spans into the other areas of interest in my life, especially my work.</p>
-  <p>I get hungry where there is friction to resolve and systems to string together. Where there is potential for clarity, whimsy, or efficiency, there is me, hungry, greedy, gluttonous to make it happen.</p>
+  <p>I get hungry where there is friction to resolve and systems to string together. Where there is potential for clarity, whimsy, or efficiency, there is me, hungry, greedy, gluttonous to make it happen. This shows up in my academic journey at CMU, where my program wasn’t enough to satisfy me, and I went from pursuing 1 to 3 to graduating with my own degree altogether, specifically tailored for product and user experience design.</p>
   <p>Please note that while I am hungry, my core values stem from empathy &amp; curiosity. As much as I care about pushing beyond the limits, I care equally as much for how I get there. {B("I believe it would be pointless to be ambitious without also carefully making effort to understand &amp; connect with the peers, users, humans, involved.")}</p>
 </div>
 """ + FOOT)
