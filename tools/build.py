@@ -74,7 +74,7 @@ def card(i, title, sub, role, date, media_html, soon, sub_w=578, last=False, two
   <{tag} class="card"{attr}{label} style="display:block;width:1006px">
     {media_html}
     <div style="position:relative;margin-top:30px;height:{max(left_h, right_h)}px">
-      <div style="position:absolute;left:30px;top:0;width:{sub_w}px">
+      <div style="position:absolute;left:0;top:0;width:{sub_w}px">
         <h2 class="ts-section-header">{title}</h2>
         <p class="ts-cs-caption" style="margin-top:4px">{sub}</p>
       </div>
