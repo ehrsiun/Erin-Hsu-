@@ -128,8 +128,7 @@ def build():
 
     # ---------------- Overview
     m += SECTION("overview", 1058, "Overview",
-                 "A social app that makes it so easy to see your friends that it is a net positive to initiate, even when you’re busy",
-                 hl=(1003, 1105, 105, 16))
+                 "A social app that makes it so easy to see your friends that it is a <span class=\"mark\">net positive</span> to initiate, even when you’re busy")
     for name, cap, y, cx in [("gotgt-post-activity", "3-Step post of an activity that was already part of your day", 1185, 1000),
                              ("gotgt-friends-notified", "Friends in that activity circle get notified &amp; can choose to ignore or join in", 1848, 1001),
                              ("gotgt-active-events", "See all the active events before the time runs out &amp; choose if you want to join", 2511, 1001)]:
@@ -173,9 +172,8 @@ def build():
     m += P(829, 5453, 377, "ts-body-bold", "Finding key stakeholders")
     m += IMG(I + "mvp-stakeholders.png", 829, 5483, 377, 286, alt="Stakeholder map")
     m += P(545, 5829, 538, "ts-body-bold", "Selected quote from over 20 interviews")
-    m += HL(941, 5890, 134, 24) + HL(553, 5939, 186, 24) + HL(781, 6037, 205, 24)
     m += P(545, 5865, 538, "over",
-           "\"I actually would want to add more socialization into my routine, but I don't because I don't know if it will end up being a waste of time\"",
+           "\"I actually would want to <span class=\"mark\">add more socialization</span> into my routine, but I don't because I don't know if it will end up being a <span class=\"mark\">waste of time</span>\"",
            extra="font-family:var(--serif);font-style:italic;font-weight:300;font-size:36px;line-height:49px;letter-spacing:-0.01em;color:#000;")
     m += P(545, 6093, 538, "ts-body", "CMU student, 20 y/o")
     m += P(426, 6173, 776, "ts-body-bold", "Minimum Viable Product")
@@ -193,10 +191,8 @@ def build():
 
     # ---------------- still hungry
     big = "font-family:var(--serif);font-style:italic;font-weight:400;font-size:24px;line-height:32px;letter-spacing:-0.01em;color:var(--ink);"
-    m += HL(474, 7597, 134, 16)
-    m += P(426, 7549, 315, "over", "The course was now over, but I was still hungry...", extra=big)
-    m += HL(451, 7753, 117, 16)
-    m += P(426, 7673, 315, "over", "We never got to work on the design aspect, what if I designed it on my own?", extra=big)
+    m += P(426, 7549, 315, "over", "The course was now over, but I was <span class=\"mark\">still hungry...</span>", extra=big)
+    m += P(426, 7673, 315, "over", "We never got to work on the design aspect, what if I designed it <span class=\"mark\">on my own?</span>", extra=big)
     m += RULE(7849)
 
     # ---------------- Solo Designing

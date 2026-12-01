@@ -212,6 +212,7 @@
     probe.remove();
     const baseOff = pb - chars[0].top; // baseline offset from the top of a glyph box, same on every line
     const H = host.getBoundingClientRect();
+    const z = H.width / (host.offsetWidth || H.width) || 1; // desktop canvas is CSS-zoomed; bars live in its unzoomed px
     lines.forEach((l, i) => {
       const first = l.chars.reduce((a, b) => (b.left < a.left ? b : a));
       const last = l.chars.reduce((a, b) => (b.right > a.right ? b : a));
@@ -221,8 +222,8 @@
       const bar = document.createElement("i");
       bar.className = "mark-bar";
       bar.setAttribute("aria-hidden", "true");
-      bar.style.cssText = `left:${x0 - H.left - host.clientLeft}px;top:${base - cap / 2 - H.top - host.clientTop}px;` +
-        `width:${x1 - x0}px;height:${cap}px;transition-delay:${i * 0.12}s`;
+      bar.style.cssText = `left:${(x0 - H.left) / z - host.clientLeft}px;top:${(base - H.top) / z - cap / 2 - host.clientTop}px;` +
+        `width:${(x1 - x0) / z}px;height:${cap}px;transition-delay:${i * 0.12}s`;
       if (el.classList.contains("on")) bar.classList.add("on");
       host.appendChild(bar);
       el.__bars.push(bar);

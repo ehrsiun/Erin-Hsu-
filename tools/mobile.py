@@ -221,7 +221,7 @@ def gotgt():
                p("Mapping out user journey", "m-p m-sub") + img(C + "mvp-journey.png", "User journey map", ' style="aspect-ratio:426/327"')
                + p("Finding key stakeholders", "m-p m-sub") + img(C + "mvp-stakeholders.png", "Stakeholder map", ' style="aspect-ratio:430/327"')
                + p("Selected quote from over 20 interviews", "m-p m-sub")
-               + '<blockquote class="m-quote">"I actually would want to <span class="mark">add more socialization</span> into my routine, but I don\'t because I don\'t know if it will end up being <span class="mark">a waste of time</span>"</blockquote>'
+               + '<blockquote class="m-quote">"I actually would want to <span class="mark">add more socialization</span> into my routine, but I don\'t because I don\'t know if it will end up being a <span class="mark">waste of time</span>"</blockquote>'
                + p("CMU student, 20 y/o")
                + p("Minimum Viable Product", "m-p m-sub") + img(C + "mvp.png", "Friends meeting up during MVP testing", ' style="aspect-ratio:431/491"')
                + p("Testing the MVP to see if friends who have busy schedules would actually respond to a spontaneous system of doing mundane activities together")
@@ -233,8 +233,8 @@ def gotgt():
                + f'<p class="m-p ink">And we did not win, but tied for second place! {face("frown", " style=\"vertical-align:-6px\"")}</p>')
     # still hungry
     out += ('<div class="m-rule m-rule-sec"></div>\n<div class="m-hungry">'
-            '<p>The course was now over, but <span class="mark">I was still hungry...</span></p>'
-            '<p>We never got to work on the design aspect, <em><span class="mark">what if I designed it on my own?</span></em></p></div>\n')
+            '<p>The course was now over, but I was <span class="mark">still hungry...</span></p>'
+            '<p>We never got to work on the design aspect, <em>what if I designed it <span class="mark">on my own?</span></em></p></div>\n')
     # Solo
     out += sec("Solo Designing", "Started with the framework we already had",
                img(C + "solo-wordmark2.png", "Early GoTgt home screen next to the GoTgt wordmark", ' style="aspect-ratio:776/500"')
