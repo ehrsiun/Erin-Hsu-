@@ -9,7 +9,7 @@ I = "/assets/img/cs/"
 S = "/assets/svg/"
 G = "/assets/gif/"
 
-PAGE_H = 18729  # Figma frame height (Nov 30 layout)
+PAGE_H = 18500  # Figma frame height (Nov 30 evening layout, frame 184:296)
 
 
 LIFT = 100  # Nov 30 (2nd pass): every case-study block sits 80px higher in Figma
@@ -121,10 +121,10 @@ def build():
     # ---------------- intro
     m += VID("gotgt-wordmark-motion", 310, 160, 1009, 618, "GoTgt wordmark animation")
     m += P(310, 818, 638, "ts-cs-head", "GoTgt", tag="h1")
-    m += P(310, 858, 638, "ts-cs-caption", "Designing spontaneous connection within busy routines")
-    m += P(1116, 818, 200, "ts-cs-bold", "Lead Designer")
-    m += P(1116, 843, 200, "ts-cs-body", "Jan-May 2026")
-    m += f'<a href="{PROTO}" target="_blank" rel="noopener" class="ts-cs-link link" style="{at(1116, 876)}white-space:nowrap">Prototype Link</a>\n'
+    m += P(310, 854, 638, "ts-section-cat", "Designing spontaneous connection within busy routines")
+    m += P(1116, 818, 200, "ts-body-bold", "Lead Designer")
+    m += P(1116, 838, 200, "ts-body", "Jan-May 2026")
+    m += f'<a href="{PROTO}" target="_blank" rel="noopener" class="ts-link link" style="{at(1116, 866)}white-space:nowrap">Prototype Link</a>\n'
     m += f'<div data-top-after style="{at(310, 818, 891, 85)}pointer-events:none"></div>\n'
     m += RULE(981, 1009, 310)
 
