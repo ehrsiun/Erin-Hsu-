@@ -49,7 +49,7 @@ def home():
 {"".join(f'<p class="m-meta m-card-link"><span>{e}</span></p>' for e in extra)}
 <div class="m-rule"></div>
 """
-    soon_href = {"GoTgt": "/work/gotgt/", "Wild Font Finder": "/work/wild-font-finder/"}
+    soon_href = {"GoTgt": "/work/gotgt/", "Wild Font Finder": "/work/wild-font-finder/", "School of Fish": "/work/school-of-fish/"}
     return (nav(0) + """<h1 class="m-title" data-top-after>Erin Hsu is <span class="mark" data-sweep="load">hungry.</span></h1>
 <div class="m-body">
   <p>Hi! I’m a product designer studying Human-Computer Interaction, Design, &amp; Art @ Carnegie Mellon University.</p>
@@ -68,14 +68,14 @@ def home():
                    vid("gotgt-wordmark-motion", "1006/616", "GoTgt wordmark animation"), False,
                    ['<a class="link" href="https://go-tgt.vercel.app" target="_blank" rel="noopener" style="color:var(--deep)">Prototype Link</a>'])
             + card("School of Fish", "Making attendance feel like a game worth playing", "Team of 4", "April 2026",
-                   vid("school-of-fish", "1006/566", "School of Fish"), True,
+                   vid("school-of-fish", "1006/566", "School of Fish"), False,
                    ['1st Place @ <a class="link" href="https://luma.com/geajb3et" target="_blank" rel="noopener" style="color:var(--deep)">xHacks!</a>',
                     '<a class="link" href="https://www.figma.com/deck/h1AZXLjiGPMc6R71DiK21M" target="_blank" rel="noopener" style="color:var(--deep)">Final pitch &amp; prototype</a>'])
-            + card("Omokagé", "Creating the visual identity of a SF &amp; Japanese fine dining restaurant", "Solo Brand Designer", "Sept-Nov 2026",
-                   img(I + "omokage-thumb.jpg", "Omokagé Instagram mockups", ' style="aspect-ratio:1006/566"'), True)
             + card("Wild Font Finder", "Whimsical tool for designers to collect fonts in the wild", "Solo Designer", "Oct 2026",
                    vid("wild-font-finder", "1006/566", "Wild Font Finder app on a phone"), False,
                    ['<a class="link" href="https://www.figma.com/proto/7fiQOD1XFOiN40i1L5BS4C/FontFinder?node-id=203-2&amp;t=Q8MZXpioKvheG6vw-1" target="_blank" rel="noopener" style="color:var(--deep)">Prototype Link</a>'])
+            + card("Omokagé", "Creating the visual identity of a SF &amp; Japanese fine dining restaurant", "Solo Brand Designer", "Sept-Nov 2026",
+                   img(I + "omokage-thumb.jpg", "Omokagé Instagram mockups", ' style="aspect-ratio:1006/566"'), True)
             + card("Lunar Gala", "Reshaping the direction of photography of the largest fashion organization in Pennsylvania",
                    "Director of Photography", "Aug 2024-May 2026", vid("lunar-gala-thumbnail", "1006/566", "Lunar Gala runway"), True)
             + "</div>\n" + FOOT)
@@ -286,14 +286,17 @@ def gotgt():
     return out + FOOT
 
 
-# ============================================================== WILD FONT FINDER
-def wff(proto, note):
+# ============================================================== SIMPLE CASE STUDIES (Wild Font Finder, School of Fish)
+def L(href, text):
+    return f'<a class="link" href="{href}" target="_blank" rel="noopener" style="color:var(--deep)">{text}</a>'
+
+
+def simple_cs(title, sub, video, hero_h, alt, role, date, meta, note):
     return (f'<a class="m-back" href="/" aria-label="Back to work">{BACK}</a>\n'
-            + vid("wild-font-finder", "1009/568", "Wild Font Finder app on a phone")
-            + f"""<h1 class="m-card-title" data-top-after>Wild Font Finder</h1>
-<p class="m-card-sub">Whimsical tool for designers to collect fonts in the wild</p>
-<p class="m-meta"><span class="ink">Solo Designer</span><span>Oct 2026</span></p>
-<p class="m-meta"><a class="link" href="{proto}" target="_blank" rel="noopener" style="color:var(--deep)">Prototype Link</a></p>
-<div class="m-rule"></div>
+            + vid(video, f"1009/{hero_h}", alt)
+            + f"""<h1 class="m-card-title" data-top-after>{title}</h1>
+<p class="m-card-sub">{sub}</p>
+<p class="m-meta"><span class="ink">{role}</span><span>{date}</span></p>
+""" + "".join(f'<p class="m-meta"><span>{x}</span></p>\n' for x in meta) + f"""<div class="m-rule"></div>
 <p class="m-p" style="margin-top:32px">{note}</p>
 """ + FOOT)

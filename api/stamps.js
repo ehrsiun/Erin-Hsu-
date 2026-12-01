@@ -4,7 +4,7 @@
 // Until a Redis store is connected the endpoint answers 503 and the site carries on as before.
 const crypto = require("crypto");
 
-const PAGES = new Set(["/", "/about", "/play", "/resume", "/work/gotgt", "/work/wild-font-finder"]);
+const PAGES = new Set(["/", "/about", "/play", "/resume", "/work/gotgt", "/work/wild-font-finder", "/work/school-of-fish"]);
 const KINDS = new Set(["smile", "frown"]);
 const MAX_PER_PAGE = 5000;
 const MAX_PER_MINUTE = 40; // per visitor

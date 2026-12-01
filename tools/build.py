@@ -41,7 +41,8 @@ def write(path, html):
     html = html.replace('"/assets/', '"' + pre + 'assets/').replace("'/assets/", "'" + pre + "assets/")
     for a, b in [('"/about/"', 'about/index.html'), ('"/play/"', 'play/index.html'), ('"/resume/"', 'resume/index.html'),
                  ('"/work/gotgt/"', 'work/gotgt/index.html'),
-                 ('"/work/wild-font-finder/"', 'work/wild-font-finder/index.html'), ('"/"', 'index.html')]:
+                 ('"/work/wild-font-finder/"', 'work/wild-font-finder/index.html'),
+                 ('"/work/school-of-fish/"', 'work/school-of-fish/index.html'), ('"/"', 'index.html')]:
         html = html.replace('href=' + a, 'href="' + pre + b + '"')
     p = os.path.join(SITE, path)
     os.makedirs(os.path.dirname(p), exist_ok=True)
@@ -116,14 +117,15 @@ home += card(0, "GoTgt", "Designing spontaneous connection within busy routines"
              media(V + "gotgt-wordmark-motion.mp4", 1006, 616, kind="video", alt="GoTgt wordmark animation"), False,
              mh=616, extra=['<a href="https://go-tgt.vercel.app" target="_blank" rel="noopener" class="link ts-link">Prototype Link</a>'])
 home += card(1, "School of Fish", "Making attendance feel like a game worth playing", "Team of 4", "April 2026",
-             media(V + "school-of-fish.mp4", 1006, 566, kind="video", alt="School of Fish"), True,
+             media(V + "school-of-fish.mp4", 1006, 566, kind="video", alt="School of Fish"), False,
+             href="/work/school-of-fish/",
              extra=['1st Place @ <a href="https://luma.com/geajb3et" target="_blank" rel="noopener" class="link ts-link">xHacks!</a>',
                     '<a href="https://www.figma.com/deck/h1AZXLjiGPMc6R71DiK21M" target="_blank" rel="noopener" class="link ts-link">Final pitch &amp; prototype</a>'])
-home += card(2, "Omokagé", "Creating the visual identity of a SF &amp; Japanese fine dining restaurant", "Solo Brand Designer", "Sept-Nov 2026",
-             media(I + "omokage-thumb.jpg", 1006, 566, alt="Omokagé Instagram profile and post mockups"), True, sub_w=663)
-home += card(3, "Wild Font Finder", "Whimsical tool for designers to collect fonts in the wild", "Solo Designer", "Oct 2026",
+home += card(2, "Wild Font Finder", "Whimsical tool for designers to collect fonts in the wild", "Solo Designer", "Oct 2026",
              media(V + "wild-font-finder.mp4", 1006, 566, kind="video", alt="Wild Font Finder app on a phone"), False,
              href="/work/wild-font-finder/", extra=['<a href="https://www.figma.com/proto/7fiQOD1XFOiN40i1L5BS4C/FontFinder?node-id=203-2&amp;t=Q8MZXpioKvheG6vw-1" target="_blank" rel="noopener" class="link ts-link">Prototype Link</a>'])
+home += card(3, "Omokagé", "Creating the visual identity of a SF &amp; Japanese fine dining restaurant", "Solo Brand Designer", "Sept-Nov 2026",
+             media(I + "omokage-thumb.jpg", 1006, 566, alt="Omokagé Instagram profile and post mockups"), True, sub_w=663)
 home += card(4, "Lunar Gala", "Reshaping the direction of photography of the largest fashion organization in Pennsylvania",
              "Director of Photography", "Aug 2024-May 2026",
              media(V + "lunar-gala-thumbnail.mp4", 1006, 566, kind="video", alt="Lunar Gala runway"), True, sub_w=716, two_line=True, last=True)
@@ -249,4 +251,5 @@ import casestudy  # noqa: E402  (GoTgt page lives in its own file)
 write("work/gotgt/index.html", casestudy.build())
 import wff  # noqa: E402
 write("work/wild-font-finder/index.html", wff.build())
+write("work/school-of-fish/index.html", wff.build_sof())
 print("built")
