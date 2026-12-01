@@ -2,7 +2,7 @@
 
 Every element is placed at its exact Figma page coordinate, so text, images
 and doodles always line up the way they do in the design."""
-from common import head, foot
+from common import head, foot, picker
 
 V = "/assets/video/"
 I = "/assets/img/cs/"
@@ -108,11 +108,7 @@ def build():
       <span class="toc-dot" aria-hidden="true" style="position:absolute;left:-24px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--deep)"></span>
       {toc}
     </nav>
-    <div class="picker" role="group" aria-label="Pick a cursor: stamp a smiley, stamp a frown, or the normal cursor" style="position:absolute;left:0;top:560px">
-      <button data-mode="smile" aria-label="Smiley stamp" style="left:81px;top:1px;width:41.5px;height:26.9px" data-face="smile"></button>
-      <button data-mode="frown" aria-label="Frowny stamp" style="left:150px;top:0;width:41.8px;height:35.2px" data-face="frown"></button>
-      <button data-mode="ball" aria-label="Normal cursor" class="ball-opt" style="left:218px;top:0;width:33px;height:33px"></button>
-    </div>
+    {picker(80, 573)}
   </div>
 </aside>
 """

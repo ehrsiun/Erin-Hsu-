@@ -125,6 +125,7 @@ em, .it { font-style: italic; }
 .cursor .face { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%) scale(0); }
 .stamps { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 9998; pointer-events: none; }
 .stamp { position: absolute; transform: translate(-50%, -50%) scale(0); }
+.pop.stamp-count { left: 20px; bottom: 20px; transform: none; }
 .pop {
   position: fixed; z-index: 9999; pointer-events: none;
   height: 24px; padding: 0 10px; border-radius: 100px; background: var(--lime);

@@ -232,7 +232,7 @@
   stamps.className = "stamps";
   document.body.appendChild(stamps);
 
-  function addStamp(kind, pageX, pageY) {
+  function addStamp(kind, pageX, pageY, save = true) {
     const f = FACE[kind];
     const el = document.createElement("div");
     el.className = "stamp";
@@ -242,6 +242,47 @@
     const rot = -14;
     const s = new Spring(0, (p) => (el.style.transform = `translate(-50%,-50%) scale(${Math.max(0, p)}) rotate(${(1 - p) * rot}deg)`));
     s.set(1);
+    if (save) saveStamp(kind, pageX, pageY);
+    return el;
+  }
+
+  // ------------------------------------------------------------------ saved stamps
+  // Every stamp a visitor leaves is sent to /api/stamps (anonymous: just the face and where it landed).
+  // Erin sees them all by opening any page with #stamps=<her key> on the end of the address.
+  const ROUTE = location.pathname.replace(/\/index(\.html)?$/, "").replace(/\/+$/, "") || "/";
+  const layout = () => (isM() ? "m" : "d");
+  // desktop: position on the 1512px design canvas; phone: x on a 390px-wide screen, y in page px
+  function toDesign(px, py) {
+    if (isM()) return [px / innerWidth * 390, py];
+    const P = firstShown(".page").getBoundingClientRect();
+    return [(px - P.left - scrollX) / Z, (py - P.top - scrollY) / Z];
+  }
+  function fromDesign(x, y) {
+    if (isM()) return [x / 390 * innerWidth, y];
+    const P = firstShown(".page").getBoundingClientRect();
+    return [P.left + scrollX + x * Z, P.top + scrollY + y * Z];
+  }
+  function saveStamp(kind, px, py) {
+    if (!firstShown(isM() ? ".m" : ".page")) return;
+    const [x, y] = toDesign(px, py);
+    fetch("/api/stamps", {
+      method: "POST", keepalive: true, headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ p: ROUTE, l: layout(), k: kind, x: Math.round(x), y: Math.round(y) }),
+    }).catch(() => {});
+  }
+  const viewKey = (location.hash.match(/[#&]stamps=([^&]+)/) || [])[1];
+  if (viewKey) {
+    fetch(`/api/stamps?p=${encodeURIComponent(ROUTE)}`, { headers: { "X-Stamps-Key": decodeURIComponent(viewKey) } })
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then(({ stamps }) => {
+        const mine = stamps.filter((s) => s.l === layout());
+        mine.forEach((s, i) => setTimeout(() => addStamp(s.k, ...fromDesign(s.x, s.y), false), Math.min(i * 40, 2000)));
+        const tag = document.createElement("div");
+        tag.className = "pop stamp-count";
+        tag.textContent = `${mine.length} stamp${mine.length === 1 ? "" : "s"} left here`;
+        document.body.appendChild(tag);
+      })
+      .catch((e) => console.warn("Couldn't load stamps:", e));
   }
 
   const picker = firstShown(".picker");

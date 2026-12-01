@@ -3,7 +3,7 @@ All numbers are Figma pixels on the 1512-wide MacBook Pro 14" frames."""
 import os
 import json
 import mobile
-from common import head, nav, foot, media
+from common import head, nav, foot, media, picker
 
 SITE = ".."
 V = "/assets/video/"
@@ -91,11 +91,7 @@ home += """<div class="hl" data-sweep="load" style="left:259px;top:81px;width:17
       <p style="margin-top:12px">I am interested in how design can translate complexity into delightful, human experiences.</p>
       <p style="margin-top:12px">But most of the time, I am just <a href="/about/" class="link ts-link">hungry...</a></p>
     </div>
-    <div class="picker" role="group" aria-label="Pick a cursor: stamp a smiley, stamp a frown, or the normal cursor" style="position:absolute;left:0;top:0">
-      <button data-mode="smile" aria-label="Smiley stamp" style="left:80px;top:289px;width:39px;height:24px" data-face="smile"></button>
-      <button data-mode="frown" aria-label="Frowny stamp" style="left:149px;top:286px;width:40px;height:30px" data-face="frown"></button>
-      <button data-mode="ball" aria-label="Normal cursor" class="ball-opt" style="left:219px;top:291px;width:20px;height:20px"></button>
-    </div>
+    """ + picker(80, 286) + """
     <nav class="t-nav side-nav reveal" aria-label="More" style="position:absolute;left:0;top:calc(var(--vhd) - 43px);width:396px;height:20px">
       <a href="/about/" style="position:absolute;left:80px">About</a>
       <a href="/play/" style="position:absolute;left:195px">Play</a>
@@ -126,6 +122,7 @@ write("index.html", home)
 # ============================================================== ABOUT
 about = head("About — Erin Hsu", "So, why is Erin Hsu hungry?", 885)
 about += nav(1)
+about += picker(200, 65) + "\n"
 about += f"""
 <div class="carousel" data-carousel aria-roledescription="carousel" aria-label="Photos of Erin" style="position:absolute;left:195px;top:140px;width:461px;height:643px">
   <div class="carousel-track">
@@ -157,6 +154,7 @@ col_h = [sum(h for _, h in col) + 30 * len(col) for col in col_items]
 PLAY_H = 1620  # Figma Play frame
 play = head("Play — Erin Hsu", "Paintings, photography, illustration and other things Erin makes for fun.", PLAY_H)
 play += nav(2)
+play += picker(200, 65) + "\n"
 play += '<div data-top-after style="position:absolute;left:0;top:100px;width:1px;height:1px"></div>\n'
 for (x, w), items in zip(COLS, col_items):
     play += f'<div style="position:absolute;left:{x}px;top:140px;width:{w}px;display:flex;flex-direction:column;gap:30px">\n'
@@ -183,6 +181,7 @@ def job(title, org, when, where):
 B = lambda s: f'<span class="strong">{s}</span>'
 resume = head("Resume — Erin Hsu", "Education, experience, expertise and achievements.", 1398)
 resume += nav(3)
+resume += picker(200, 65) + "\n"
 
 
 def R(x, y, w, cls, text, h=None):

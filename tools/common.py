@@ -39,6 +39,15 @@ def nav(active, left=1001):
     return f'<nav class="nav t-nav" data-active="{active}" aria-label="Main" style="left:{left}px"><span class="dot" aria-hidden="true"></span>{links}</nav>\n'
 
 
+def picker(x, y):
+    """Stamp picker (Figma Nov 30): x = smiley's left edge, y = top of the frown's eyes."""
+    return f"""<div class="picker" role="group" aria-label="Pick a cursor: stamp a smiley, stamp a frown, or the normal cursor" style="position:absolute;left:{x}px;top:{y}px">
+      <button data-mode="smile" aria-label="Smiley stamp" style="left:0;top:3px;width:39px;height:24px" data-face="smile"></button>
+      <button data-mode="frown" aria-label="Frowny stamp" style="left:69px;top:0;width:40px;height:30px" data-face="frown"></button>
+      <button data-mode="ball" aria-label="Normal cursor" class="ball-opt" style="left:139px;top:5px;width:20px;height:20px"></button>
+    </div>"""
+
+
 UP_ARROW = ('<svg viewBox="0 0 30 42" fill="none" aria-hidden="true"><path d="M12.728 40C12.728 41.1046 13.6235 42 14.728 42C15.8326 42 16.728 41.1046 16.728 40L14.728 40L12.728 40ZM14.728 40L16.728 40L16.728 2L14.728 2L12.728 2L12.728 40L14.728 40ZM16.1422 0.585785C15.3612 -0.195263 14.0949 -0.195263 13.3138 0.585785L0.585892 13.3137C-0.195157 14.0948 -0.195157 15.3611 0.585892 16.1421C1.36694 16.9232 2.63327 16.9232 3.41432 16.1421L14.728 4.82843L26.0417 16.1421C26.8228 16.9232 28.0891 16.9232 28.8702 16.1421C29.6512 15.3611 29.6512 14.0948 28.8702 13.3137L16.1422 0.585785Z" fill="#84AC00"/></svg>')
 
 
