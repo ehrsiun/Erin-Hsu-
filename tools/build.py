@@ -55,24 +55,24 @@ def doodle(kind, x, y, w, h, svg=None):
 
 # ============================================================== HOME
 def card(i, title, sub, role, date, media_html, soon, sub_w=578, last=False, two_line=False):
-    """Home project card (Nov 30 Figma): title Case Study Head, subtitle Case Study Caption, 64px to the divider, 80px gap."""
+    """Home project card (Nov 30 Figma): title Section Header, subtitle Section Category, 60px to the divider, 80px gap."""
     tag = "div" if soon else "a"
     attr = ' data-soon' if soon else ' href="/work/gotgt/" data-nav'
     label = f' aria-label="{title} — case study coming soon"' if soon else ""
     return f"""
   <{tag} class="card"{attr}{label} style="display:block;width:1006px">
     {media_html}
-    <div style="position:relative;margin-top:30px;height:{100 if two_line else 68}px">
+    <div style="position:relative;margin-top:30px;height:{90 if two_line else 58}px">
       <div style="position:absolute;left:30px;top:0;width:{sub_w}px">
-        <h2 class="ts-cs-head">{title}</h2>
-        <p class="ts-cs-caption" style="margin-top:4px">{sub}</p>
+        <h2 class="ts-section-header">{title}</h2>
+        <p class="ts-section-cat" style="margin-top:4px">{sub}</p>
       </div>
       <div style="position:absolute;left:806px;top:0;white-space:nowrap">
-        <p class="ts-cs-bold">{role}</p>
-        <p class="ts-cs-body">{date}</p>
+        <p class="ts-body-bold">{role}</p>
+        <p class="ts-body">{date}</p>
       </div>
     </div>
-    <div class="rule" style="margin-top:64px;{'visibility:hidden' if last else ''}"></div>
+    <div class="rule" style="margin-top:60px;{'visibility:hidden' if last else ''}"></div>
   </{tag}>"""
 
 
@@ -92,9 +92,9 @@ home += """<div class="hl" data-sweep="load" style="left:259px;top:81px;width:17
       <p style="margin-top:12px">But most of the time, I am just <a href="/about/" class="link ts-link">hungry...</a></p>
     </div>
     <div class="picker" role="group" aria-label="Pick a cursor: stamp a smiley, stamp a frown, or the normal cursor" style="position:absolute;left:0;top:0">
-      <button data-mode="smile" aria-label="Smiley stamp" style="left:80px;top:290px;width:41.5px;height:26.9px" data-face="smile"></button>
-      <button data-mode="frown" aria-label="Frowny stamp" style="left:147px;top:289px;width:41.8px;height:35.2px" data-face="frown"></button>
-      <button data-mode="ball" aria-label="Normal cursor" class="ball-opt" style="left:221.5px;top:292.5px;width:20px;height:20px"></button>
+      <button data-mode="smile" aria-label="Smiley stamp" style="left:80px;top:289px;width:39px;height:24px" data-face="smile"></button>
+      <button data-mode="frown" aria-label="Frowny stamp" style="left:149px;top:286px;width:40px;height:30px" data-face="frown"></button>
+      <button data-mode="ball" aria-label="Normal cursor" class="ball-opt" style="left:219px;top:291px;width:20px;height:20px"></button>
     </div>
     <nav class="t-nav side-nav reveal" aria-label="More" style="position:absolute;left:0;top:calc(var(--vhd) - 43px);width:396px;height:20px">
       <a href="/about/" style="position:absolute;left:80px">About</a>
@@ -104,7 +104,7 @@ home += """<div class="hl" data-sweep="load" style="left:259px;top:81px;width:17
   </div>
 </aside>
 
-<main style="position:absolute;left:426px;top:180px;width:1006px;display:flex;flex-direction:column;gap:80px">"""
+<main style="position:absolute;left:426px;top:160px;width:1006px;display:flex;flex-direction:column;gap:78px">"""
 home += card(0, "GoTgt", "Designing spontaneous connection within busy routines", "Lead Designer", "Jan-May 2026",
              media(V + "gotgt-wordmark-motion.mp4", 1006, 616, kind="video", alt="GoTgt wordmark animation"), False)
 home += card(1, "School of Fish", "Making attendance feel like a game worth playing", "Product Designer", "April 2026",
@@ -115,7 +115,7 @@ home += card(3, "Wild Font Finder", "Whimsical tool for designers to collect fon
              media(V + "wild-font-finder.mp4", 1006, 566, kind="video", alt="Wild Font Finder app on a phone"), True)
 home += card(4, "Lunar Gala", "Reshaping the direction of photography of the largest fashion organization in Pennsylvania",
              "Director of Photography", "Aug 2024-May 2026",
-             media(V + "lunar-gala-thumbnail.mp4", 1006, 566, kind="video", alt="Lunar Gala runway"), True, sub_w=716, last=True, two_line=True)
+             media(V + "lunar-gala-thumbnail.mp4", 1006, 566, kind="video", alt="Lunar Gala runway"), True, sub_w=716, last=True)
 home += """
 </main>
 
