@@ -90,12 +90,12 @@ def card(i, title, sub, role, date, media_html, soon, sub_w=578, last=False, two
 
 home = head("Erin Hsu — visual experience designer",
             "Erin Hsu is a product designer studying Human-Computer Interaction, Design & Art at Carnegie Mellon University.",
-            4220)
+            4188)
 home += nav(0)
 home += """<div class="hl" data-sweep="load" style="left:259px;top:81px;width:176px;height:26px"></div>
 <h1 class="ts-title over" data-top-after style="position:absolute;left:80px;top:40px;white-space:nowrap">Erin Hsu is hungry.</h1>
 
-<aside style="position:absolute;left:0;top:73px;width:396px;height:4147px">
+<aside style="position:absolute;left:0;top:73px;width:396px;height:4115px">
   <!-- Figma "Frame 45": scrolls up with the page, then stays put once it reaches the top -->
   <div class="side-fixed" style="position:sticky;top:-20px;height:calc(var(--vhd) + 20px)">
     <div class="ts-body" style="position:absolute;left:80px;top:82px;width:308px">
@@ -128,12 +128,12 @@ home += card(3, "Omokagé", "Creating the visual identity of a SF &amp; Japanese
              media(I + "omokage-thumb.jpg", 1006, 566, alt="Omokagé Instagram profile and post mockups"), True, sub_w=663)
 home += card(4, "Lunar Gala", "Reshaping the direction of photography of the largest fashion organization in Pennsylvania",
              "Director of Photography", "Aug 2024-May 2026",
-             media(V + "lunar-gala-thumbnail.mp4", 1006, 566, kind="video", alt="Lunar Gala runway"), True, sub_w=716, two_line=True, last=True)
+             media(V + "lunar-gala-thumbnail.mp4", 1006, 566, kind="video", alt="Lunar Gala runway"), True, sub_w=790, last=True)
 home += """
 </main>
 
 """
-home += foot(4220, raised=True, mobile=mobile.home())
+home += foot(4188, raised=True, mobile=mobile.home())
 write("index.html", home)
 
 # ============================================================== ABOUT
