@@ -33,7 +33,7 @@ def build():
 <p class="ts-cs-caption" style="position:absolute;left:310px;top:704px;width:638px">Whimsical tool for designers to collect fonts in the wild</p>
 <p class="ts-body-bold" style="position:absolute;left:1116px;top:668px;white-space:nowrap">Solo Designer</p>
 <p class="ts-body" style="position:absolute;left:1116px;top:688px;white-space:nowrap">Oct 2026</p>
-<a href="{PROTO}" target="_blank" rel="noopener" class="ts-link link" style="position:absolute;left:1116px;top:716px;white-space:nowrap">Prototype Link</a>
+<a href="{PROTO}" target="_blank" rel="noopener" class="ts-link link" style="position:absolute;left:1116px;top:712px;white-space:nowrap">Prototype Link</a>
 <div data-top-after style="position:absolute;left:310px;top:668px;width:891px;height:68px;pointer-events:none"></div>
 <div class="rule" style="position:absolute;left:310px;top:816px;width:1009px"></div>
 <p class="ts-body" style="position:absolute;left:426px;top:896px;width:638px">{note_html()}</p>

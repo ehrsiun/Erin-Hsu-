@@ -55,15 +55,24 @@ def doodle(kind, x, y, w, h, svg=None):
 
 
 # ============================================================== HOME
-def card(i, title, sub, role, date, media_html, soon, sub_w=578, last=False, two_line=False, href="/work/gotgt/"):
-    """Home project card (Nov 30 Figma): title Section Header, subtitle Case Study Caption, 60px to the divider, 80px gap."""
+def card(i, title, sub, role, date, media_html, soon, sub_w=578, last=False, two_line=False, href="/work/gotgt/",
+         mh=566, extra=()):
+    """Home project card (Nov 30 Figma): title Section Header, subtitle Case Study Caption, 60px to the divider, 80px gap.
+    `extra` = links under the role/date (4px below the date, 20px apart). They sit outside the card's own link."""
     tag = "div" if soon else "a"
     attr = ' data-soon' if soon else f' href="{href}" data-nav'
     label = f' aria-label="{title} — case study coming soon"' if soon else ""
+    left_h = 100 if two_line else 68
+    right_h = 44 + 20 * len(extra) if extra else 40
+    links = ""
+    if extra:
+        links = (f'<div class="card-links" style="position:absolute;left:806px;top:{mh + 30 + 44}px;white-space:nowrap">'
+                 + "".join(f'<p class="ts-body">{e}</p>' for e in extra) + "</div>")
     return f"""
+  <div class="card-wrap" style="position:relative;width:1006px">
   <{tag} class="card"{attr}{label} style="display:block;width:1006px">
     {media_html}
-    <div style="position:relative;margin-top:30px;height:{100 if two_line else 68}px">
+    <div style="position:relative;margin-top:30px;height:{max(left_h, right_h)}px">
       <div style="position:absolute;left:30px;top:0;width:{sub_w}px">
         <h2 class="ts-section-header">{title}</h2>
         <p class="ts-cs-caption" style="margin-top:4px">{sub}</p>
@@ -74,17 +83,18 @@ def card(i, title, sub, role, date, media_html, soon, sub_w=578, last=False, two
       </div>
     </div>
     <div class="rule" style="margin-top:60px;{'visibility:hidden' if last else ''}"></div>
-  </{tag}>"""
+  </{tag}>{links}
+  </div>"""
 
 
 home = head("Erin Hsu — visual experience designer",
             "Erin Hsu is a product designer studying Human-Computer Interaction, Design & Art at Carnegie Mellon University.",
-            4302)
+            4220)
 home += nav(0)
 home += """<div class="hl" data-sweep="load" style="left:259px;top:81px;width:176px;height:26px"></div>
 <h1 class="ts-title over" data-top-after style="position:absolute;left:80px;top:40px;white-space:nowrap">Erin Hsu is hungry.</h1>
 
-<aside style="position:absolute;left:0;top:73px;width:396px;height:4229px">
+<aside style="position:absolute;left:0;top:73px;width:396px;height:4147px">
   <!-- Figma "Frame 45": scrolls up with the page, then stays put once it reaches the top -->
   <div class="side-fixed" style="position:sticky;top:-20px;height:calc(var(--vhd) + 20px)">
     <div class="ts-body" style="position:absolute;left:80px;top:82px;width:308px">
@@ -103,26 +113,29 @@ home += """<div class="hl" data-sweep="load" style="left:259px;top:81px;width:17
 
 <main style="position:absolute;left:426px;top:160px;width:1006px;display:flex;flex-direction:column;gap:78px">"""
 home += card(0, "GoTgt", "Designing spontaneous connection within busy routines", "Lead Designer", "Jan-May 2026",
-             media(V + "gotgt-wordmark-motion.mp4", 1006, 616, kind="video", alt="GoTgt wordmark animation"), False)
-home += card(1, "School of Fish", "Making attendance feel like a game worth playing", "Product Designer", "April 2026",
-             media(V + "school-of-fish.mp4", 1006, 566, kind="video", alt="School of Fish"), True)
+             media(V + "gotgt-wordmark-motion.mp4", 1006, 616, kind="video", alt="GoTgt wordmark animation"), False,
+             mh=616, extra=['<a href="https://go-tgt.vercel.app" target="_blank" rel="noopener" class="link ts-link">Prototype Link</a>'])
+home += card(1, "School of Fish", "Making attendance feel like a game worth playing", "Team of 4", "April 2026",
+             media(V + "school-of-fish.mp4", 1006, 566, kind="video", alt="School of Fish"), True,
+             extra=['1st Place @ <a href="https://luma.com/geajb3et" target="_blank" rel="noopener" class="link ts-link">xHacks!</a>',
+                    '<a href="https://www.figma.com/deck/h1AZXLjiGPMc6R71DiK21M" target="_blank" rel="noopener" class="link ts-link">Final pitch &amp; prototype</a>'])
 home += card(2, "Omokagé", "Creating the visual identity of a SF &amp; Japanese fine dining restaurant", "Solo Brand Designer", "Sept-Nov 2026",
              media(I + "omokage-thumb.jpg", 1006, 566, alt="Omokagé Instagram profile and post mockups"), True, sub_w=663)
 home += card(3, "Wild Font Finder", "Whimsical tool for designers to collect fonts in the wild", "Solo Designer", "Oct 2026",
              media(V + "wild-font-finder.mp4", 1006, 566, kind="video", alt="Wild Font Finder app on a phone"), False,
-             href="/work/wild-font-finder/")
+             href="/work/wild-font-finder/", extra=['<a href="https://www.figma.com/proto/7fiQOD1XFOiN40i1L5BS4C/FontFinder?node-id=203-2&amp;t=Q8MZXpioKvheG6vw-1" target="_blank" rel="noopener" class="link ts-link">Prototype Link</a>'])
 home += card(4, "Lunar Gala", "Reshaping the direction of photography of the largest fashion organization in Pennsylvania",
              "Director of Photography", "Aug 2024-May 2026",
-             media(V + "lunar-gala-thumbnail.mp4", 1006, 566, kind="video", alt="Lunar Gala runway"), True, sub_w=716, two_line=True)
+             media(V + "lunar-gala-thumbnail.mp4", 1006, 566, kind="video", alt="Lunar Gala runway"), True, sub_w=716, two_line=True, last=True)
 home += """
 </main>
 
 """
-home += foot(4302, raised=True, mobile=mobile.home())
+home += foot(4220, raised=True, mobile=mobile.home())
 write("index.html", home)
 
 # ============================================================== ABOUT
-about = head("About — Erin Hsu", "So, why is Erin Hsu hungry?", 885)
+about = head("About — Erin Hsu", "So, why is Erin Hsu hungry?", 894)
 about += nav(1)
 about += picker(200, 65) + "\n"
 about += f"""
@@ -142,7 +155,7 @@ about += f"""
 <p class="ts-body" style="position:absolute;left:771px;top:514px;width:546px">I get hungry where there is friction to resolve and systems to string together. Where there is potential for clarity, whimsy, or efficiency, there is me, hungry, greedy, gluttonous to make it happen.</p>
 <p class="ts-body" style="position:absolute;left:771px;top:604px;width:546px">Please note that while I am greedy, my core values stem from <span class="strong">empathy &amp; curiosity</span>. As much as I care about pushing beyond the limits, I care equally as much for how I get there. I believe it would be pointless to be hungry without also carefully making effort to understand &amp; connect with the peers, users, humans, involved.</p>
 """
-about += foot(885, mobile=mobile.about())
+about += foot(894, mobile=mobile.about())
 write("about/index.html", about)
 
 # ============================================================== PLAY

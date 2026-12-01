@@ -38,7 +38,7 @@ def img(src, alt="", extra="", cls="m-media"):
 
 # ============================================================== HOME
 def home():
-    def card(title, sub, role, date, media, soon):
+    def card(title, sub, role, date, media, soon, extra=()):
         tag, attr = ("div", f' data-soon aria-label="{title} — case study coming soon"') if soon else ("a", f' href="{soon_href[title]}"')
         return f"""<{tag} class="m-card"{attr}>
   {media}
@@ -46,6 +46,7 @@ def home():
   <p class="m-card-sub">{sub}</p>
   <p class="m-meta"><span class="ink">{role}</span><span>{date}</span></p>
 </{tag}>
+{"".join(f'<p class="m-meta m-card-link"><span>{e}</span></p>' for e in extra)}
 <div class="m-rule"></div>
 """
     soon_href = {"GoTgt": "/work/gotgt/", "Wild Font Finder": "/work/wild-font-finder/"}
@@ -64,13 +65,17 @@ def home():
 <div class="m-cards">
 """
             + card("GoTgt", "Designing spontaneous connection within busy routines", "Lead Designer", "Jan-May 2026",
-                   vid("gotgt-wordmark-motion", "1006/616", "GoTgt wordmark animation"), False)
-            + card("School of Fish", "Making attendance feel like a game worth playing", "Product Designer", "April 2026",
-                   vid("school-of-fish", "1006/566", "School of Fish"), True)
+                   vid("gotgt-wordmark-motion", "1006/616", "GoTgt wordmark animation"), False,
+                   ['<a class="link" href="https://go-tgt.vercel.app" target="_blank" rel="noopener" style="color:var(--deep)">Prototype Link</a>'])
+            + card("School of Fish", "Making attendance feel like a game worth playing", "Team of 4", "April 2026",
+                   vid("school-of-fish", "1006/566", "School of Fish"), True,
+                   ['1st Place @ <a class="link" href="https://luma.com/geajb3et" target="_blank" rel="noopener" style="color:var(--deep)">xHacks!</a>',
+                    '<a class="link" href="https://www.figma.com/deck/h1AZXLjiGPMc6R71DiK21M" target="_blank" rel="noopener" style="color:var(--deep)">Final pitch &amp; prototype</a>'])
             + card("Omokagé", "Creating the visual identity of a SF &amp; Japanese fine dining restaurant", "Solo Brand Designer", "Sept-Nov 2026",
                    img(I + "omokage-thumb.jpg", "Omokagé Instagram mockups", ' style="aspect-ratio:1006/566"'), True)
             + card("Wild Font Finder", "Whimsical tool for designers to collect fonts in the wild", "Solo Designer", "Oct 2026",
-                   vid("wild-font-finder", "1006/566", "Wild Font Finder app on a phone"), False)
+                   vid("wild-font-finder", "1006/566", "Wild Font Finder app on a phone"), False,
+                   ['<a class="link" href="https://www.figma.com/proto/7fiQOD1XFOiN40i1L5BS4C/FontFinder?node-id=203-2&amp;t=Q8MZXpioKvheG6vw-1" target="_blank" rel="noopener" style="color:var(--deep)">Prototype Link</a>'])
             + card("Lunar Gala", "Reshaping the direction of photography of the largest fashion organization in Pennsylvania",
                    "Director of Photography", "Aug 2024-May 2026", vid("lunar-gala-thumbnail", "1006/566", "Lunar Gala runway"), True)
             + "</div>\n" + FOOT)

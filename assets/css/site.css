@@ -203,6 +203,7 @@ em, .it { font-style: italic; }
   .m-meta { display: flex; gap: 10px; font: 300 14px/18px var(--sans); color: var(--muted); margin-top: 12px; }
   .m-meta .ink { font-weight: 400; }
   .m-meta + .m-meta { margin-top: 6px; }
+  .m-meta.m-card-link { margin-top: 6px; }
   .m-rule { height: 1.5px; background: var(--lime); margin: 20px 0 28px; }
   .m-foot { display: flex; justify-content: space-between; gap: 16px; font: 400 13px/18px var(--sans); color: var(--muted); margin-top: 48px; }
 

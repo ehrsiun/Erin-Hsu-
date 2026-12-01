@@ -120,7 +120,7 @@ def build():
     m += P(310, 854, 638, "ts-cs-caption", "Designing spontaneous connection within busy routines")
     m += P(1116, 818, 200, "ts-body-bold", "Lead Designer")
     m += P(1116, 838, 200, "ts-body", "Jan-May 2026")
-    m += f'<a href="{PROTO}" target="_blank" rel="noopener" class="ts-link link" style="{at(1116, 866)}white-space:nowrap">Prototype Link</a>\n'
+    m += f'<a href="{PROTO}" target="_blank" rel="noopener" class="ts-link link" style="{at(1116, 862)}white-space:nowrap">Prototype Link</a>\n'
     m += f'<div data-top-after style="{at(310, 818, 891, 85)}pointer-events:none"></div>\n'
     m += RULE(981, 1009, 310)
 
