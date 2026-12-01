@@ -164,7 +164,7 @@ write("about/index.html", about)
 # Nov 30: full-quality photos, shown uncropped; each piece goes into the shortest of the 4 Figma columns.
 PLAY = json.load(open(os.path.join(os.path.dirname(__file__), "play.json")))
 PIECES = {p["n"]: p for p in PLAY["pieces"]}
-COLS = [(195, 201), (426, 318), (774, 201), (1005, 320)]
+COLS = [(195, 201), (426, 320), (776, 201), (1007, 318)]
 # column order and box heights come straight from the Figma Play frame
 col_items = [[(PIECES[n], h) for n, h in col] for col in PLAY["cols"]]
 col_h = [sum(h for _, h in col) + 30 * len(col) for col in col_items]
