@@ -204,8 +204,8 @@
     };
     const arrows = [mk("prev"), mk("next")];
     const fit = () => { const h = media ? media.offsetHeight : root.offsetHeight; arrows.forEach((a) => (a.style.top = `${h / 2}px`)); };
-    // phone: one dot per photo along the bottom of the image; the current one is a lime pill
-    if (root.classList.contains("m-carousel")) {
+    // one dot per photo along the bottom of the image; the current one is a lime pill
+    {
       const row = document.createElement("div");
       row.className = "carousel-dots";
       for (let j = 0; j < n; j++) {
@@ -765,22 +765,31 @@
       s.onUpdate = ((f) => (p) => { f(p); if (Math.abs(p) < 0.02 && s.target === 0) { el.remove(); box.style.visibility = ""; } })(s.onUpdate);
       s.set(0);
     };
+    // phone: a tap opens the piece and the next tap anywhere closes it. Mouse: press & hold, as before.
+    let tapOpen = false;
+    const tapMode = (e) => e.pointerType === "touch" || isM();
     holdables.forEach((box) => {
       box.addEventListener("contextmenu", (e) => e.preventDefault());
       box.addEventListener("pointerdown", (e) => {
-        if (mode !== "ball" || e.button > 0) return;
+        if (mode !== "ball" || e.button > 0 || tapMode(e)) return;
         startX = e.clientX; startY = e.clientY;
         clearTimeout(timer);
         timer = setTimeout(() => open(box), 140);
       });
+      box.addEventListener("click", (e) => {
+        if (big || !(isM() || matchMedia("(hover: none)").matches)) return;
+        e.preventDefault(); e.stopPropagation();
+        open(box); setTimeout(() => (tapOpen = true), 0);
+      });
     });
+    addEventListener("click", () => { if (tapOpen && big) { tapOpen = false; close(); } });
     addEventListener("pointermove", (e) => {
       // a finger that moves before the hold kicks in is scrolling, not holding
       if (timer && !big && Math.hypot(e.clientX - startX, e.clientY - startY) > 8) { clearTimeout(timer); timer = 0; }
     }, { passive: true });
     addEventListener("touchmove", (e) => { if (big) e.preventDefault(); }, { passive: false });
-    ["pointerup", "pointercancel", "blur"].forEach((t) => addEventListener(t, close));
-    addEventListener("keydown", (e) => e.key === "Escape" && close());
+    ["pointerup", "pointercancel", "blur"].forEach((t) => addEventListener(t, () => { if (!tapOpen) close(); }));
+    addEventListener("keydown", (e) => { if (e.key === "Escape") { tapOpen = false; close(); } });
   }
 
   // hover lift on picker options
