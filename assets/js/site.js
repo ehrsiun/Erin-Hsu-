@@ -177,9 +177,12 @@
       i = k; track.style.transform = `translateX(${-100 * i}%)`;
       if (instant) { void track.offsetWidth; track.classList.remove("jump"); }
     };
+    let dots = [];
+    const mark = () => dots.forEach((d, j) => d.classList.toggle("on", j === i % n));
     const go = (k) => {
       if (k < 0) { place(n, true); k = n - 1; } // before the first: hop to the copy of it at the end, then slide back
       place(k);
+      mark();
       if (i === n) setTimeout(() => { if (i === n) place(0, true); }, 950);
     };
     const tick = () => { clearTimeout(timer); timer = setTimeout(() => { if (!paused && !document.hidden) go(i + 1); tick(); }, 8000); };
@@ -201,7 +204,22 @@
     };
     const arrows = [mk("prev"), mk("next")];
     const fit = () => { const h = media ? media.offsetHeight : root.offsetHeight; arrows.forEach((a) => (a.style.top = `${h / 2}px`)); };
-    fit(); addEventListener("resize", fit);
+    // phone: one dot per photo along the bottom of the image; the current one is a lime pill
+    if (root.classList.contains("m-carousel")) {
+      const row = document.createElement("div");
+      row.className = "carousel-dots";
+      for (let j = 0; j < n; j++) {
+        const d = document.createElement("button");
+        d.type = "button"; d.className = "carousel-dot";
+        d.setAttribute("aria-label", `Photo ${j + 1} of ${n}`);
+        d.addEventListener("click", (e) => { e.stopPropagation(); if (i === n) return; go(j); tick(); });
+        row.appendChild(d); dots.push(d);
+      }
+      root.appendChild(row);
+      mark();
+    }
+    const fitDots = () => { const row = $(".carousel-dots", root); if (row && media) row.style.top = `${media.offsetHeight - 22}px`; };
+    fit(); fitDots(); addEventListener("resize", () => { fit(); fitDots(); });
     if (!reduce) tick();
   });
 
