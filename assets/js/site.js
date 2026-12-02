@@ -140,6 +140,27 @@
     else if (io) io.observe(el); else el.__go();
   });
 
+  // ------------------------------------------------------------------ "email" in the footer copies the address
+  $$("a[data-copy]").forEach((a) => {
+    a.addEventListener("click", async (e) => {
+      if (!navigator.clipboard) return; // no clipboard: the mailto link opens the mail app instead
+      e.preventDefault();
+      try { await navigator.clipboard.writeText(a.dataset.copy); } catch { location.href = a.href; return; }
+      const r = a.getBoundingClientRect();
+      const tag = document.createElement("div");
+      tag.className = "pop copied";
+      tag.setAttribute("role", "status");
+      tag.textContent = "Email copied!";
+      tag.style.left = `${r.left + r.width / 2}px`;
+      tag.style.top = `${r.top - 10}px`;
+      document.body.appendChild(tag);
+      const sp = new Spring(0, (p) => (tag.style.transform = `translate(-50%, -100%) scale(${Math.max(0, p)})`));
+      sp.set(1);
+      setTimeout(() => sp.set(0), 1400);
+      setTimeout(() => tag.remove(), 1900);
+    });
+  });
+
   // About carousel: slides along on its own every 8 seconds; hover pauses it and shows arrows,
   // a click/tap on the photo moves it on
   const carousels = [];

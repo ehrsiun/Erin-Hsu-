@@ -20,7 +20,7 @@ def nav(active):
 
 
 FOOT = """<footer class="m-foot">
-  <a href="mailto:erinhsu@andrew.cmu.edu">erinhsu@andrew.cmu.edu</a>
+  <a href="mailto:erinhsu@andrew.cmu.edu" data-copy="erinhsu@andrew.cmu.edu" aria-label="Copy email address erinhsu@andrew.cmu.edu">email</a>
   <a href="https://www.linkedin.com/in/erinhsuu" target="_blank" rel="noopener">linkedin</a>
   <a href="https://www.instagram.com/ernhsu/" target="_blank" rel="noopener">instagram</a>
 </footer>
