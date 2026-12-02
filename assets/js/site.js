@@ -140,7 +140,9 @@
     else if (io) io.observe(el); else el.__go();
   });
 
-  // About carousel: slides along on its own every few seconds; hover pauses it, a click/tap moves it on
+  // About carousel: slides along on its own every 8 seconds; hover pauses it and shows arrows,
+  // a click/tap on the photo moves it on
+  const carousels = [];
   $$("[data-carousel]").forEach((root) => {
     const track = $(".carousel-track", root);
     const n = track.children.length;
@@ -149,15 +151,36 @@
     track.lastElementChild.setAttribute("aria-hidden", "true");
     let i = 0, timer = 0, paused = false;
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const go = (k) => {
-      i = k;
-      track.style.transform = `translateX(${-100 * i}%)`;
-      if (i === n) setTimeout(() => { track.classList.add("jump"); i = 0; track.style.transform = "translateX(0)"; void track.offsetWidth; track.classList.remove("jump"); }, 950);
+    const place = (k, instant) => {
+      if (instant) track.classList.add("jump");
+      i = k; track.style.transform = `translateX(${-100 * i}%)`;
+      if (instant) { void track.offsetWidth; track.classList.remove("jump"); }
     };
-    const tick = () => { clearTimeout(timer); timer = setTimeout(() => { if (!paused && !document.hidden) go(i + 1); tick(); }, 3800); };
+    const go = (k) => {
+      if (k < 0) { place(n, true); k = n - 1; } // before the first: hop to the copy of it at the end, then slide back
+      place(k);
+      if (i === n) setTimeout(() => { if (i === n) place(0, true); }, 950);
+    };
+    const tick = () => { clearTimeout(timer); timer = setTimeout(() => { if (!paused && !document.hidden) go(i + 1); tick(); }, 8000); };
     root.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") paused = true; });
     root.addEventListener("pointerleave", () => { paused = false; });
     root.addEventListener("click", () => { if (i < n) { go(i + 1); tick(); } });
+    // arrows (show on hover): prev on the left, next on the right, centred on the photo
+    const media = $(".media, .m-media", track.children[0]);
+    const mk = (dir) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = `carousel-arrow ${dir}`;
+      b.setAttribute("aria-label", dir === "prev" ? "Previous photo" : "Next photo");
+      b.innerHTML = `<span class="carousel-arrow-art"><img src="/assets/svg/back.svg" alt=""></span>`;
+      b.addEventListener("click", (e) => { e.stopPropagation(); if (i === n) return; go(dir === "prev" ? i - 1 : i + 1); tick(); });
+      root.appendChild(b);
+      carousels.push([b.firstElementChild, dir === "prev" ? "left" : "right"]);
+      return b;
+    };
+    const arrows = [mk("prev"), mk("next")];
+    const fit = () => { const h = media ? media.offsetHeight : root.offsetHeight; arrows.forEach((a) => (a.style.top = `${h / 2}px`)); };
+    fit(); addEventListener("resize", fit);
     if (!reduce) tick();
   });
 
@@ -402,7 +425,8 @@
   function coil(art, dir, onRelease, nudge = 4) {
     if (!art) return;
     const up = dir === "up";
-    art.style.transformOrigin = up ? "50% 100%" : "100% 50%"; // the tail end stays put while it squashes
+    const right = dir === "right";
+    art.style.transformOrigin = up ? "50% 100%" : right ? "0% 50%" : "100% 50%"; // the tail end stays put while it squashes
     const host = art.parentElement;
     let p = 0, h = 0;
     const draw = () => {
@@ -412,7 +436,7 @@
       const move = (p > 0 ? 10 * p : 0) + h;
       art.style.transform = up
         ? `translateY(${-move}px) scale(${across}, ${along})`
-        : `translateX(${-move}px) scale(${along}, ${across})`;
+        : `translateX(${right ? move : -move}px) scale(${along}, ${across})`;
     };
     const sp = new Spring(0, (v) => { p = v; draw(); }, { k: 380, c: 14, m: 0.7 });
     const hv = new Spring(0, (v) => { h = v; draw(); });
@@ -427,6 +451,7 @@
     host.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { press(); setTimeout(release, 110); } });
     if (onRelease) host.addEventListener("click", onRelease);
   }
+  carousels.forEach(([art, dir]) => coil(art, dir, null, 3));
   $$("a.back, a.m-back").forEach((a) => {
     coil(a.firstElementChild, "left", (e) => {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0 || reduceMotion) return;
