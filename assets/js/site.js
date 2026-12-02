@@ -161,9 +161,8 @@
     });
   });
 
-  // About carousel: slides along on its own every 8 seconds; hover pauses it and shows arrows,
-  // a click/tap on the photo moves it on
-  const carousels = [];
+  // About carousel: slides along on its own every 8 seconds; hover pauses it, a click/tap on the photo
+  // moves it on, and the dots underneath show where you are (tap one to jump)
   $$("[data-carousel]").forEach((root) => {
     const track = $(".carousel-track", root);
     const n = track.children.length;
@@ -189,21 +188,7 @@
     root.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") paused = true; });
     root.addEventListener("pointerleave", () => { paused = false; });
     root.addEventListener("click", () => { if (i < n) { go(i + 1); tick(); } });
-    // arrows (show on hover): prev on the left, next on the right, centred on the photo
     const media = $(".media, .m-media", track.children[0]);
-    const mk = (dir) => {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = `carousel-arrow ${dir}`;
-      b.setAttribute("aria-label", dir === "prev" ? "Previous photo" : "Next photo");
-      b.innerHTML = `<span class="carousel-arrow-art"><img src="/assets/svg/back.svg" alt=""></span>`;
-      b.addEventListener("click", (e) => { e.stopPropagation(); if (i === n) return; go(dir === "prev" ? i - 1 : i + 1); tick(); });
-      root.appendChild(b);
-      carousels.push([b.firstElementChild, dir === "prev" ? "left" : "right"]);
-      return b;
-    };
-    const arrows = [mk("prev"), mk("next")];
-    const fit = () => { const h = media ? media.offsetHeight : root.offsetHeight; arrows.forEach((a) => (a.style.top = `${h / 2}px`)); };
     // one dot per photo along the bottom of the image; the current one is a lime pill
     {
       const row = document.createElement("div");
@@ -219,7 +204,7 @@
       mark();
     }
     const fitDots = () => { const row = $(".carousel-dots", root); if (row && media) row.style.top = `${media.offsetHeight - 22}px`; };
-    fit(); fitDots(); addEventListener("resize", () => { fit(); fitDots(); });
+    fitDots(); addEventListener("resize", fitDots);
     if (!reduce) tick();
   });
 
@@ -490,7 +475,6 @@
     host.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { press(); setTimeout(release, 110); } });
     if (onRelease) host.addEventListener("click", onRelease);
   }
-  carousels.forEach(([art, dir]) => coil(art, dir, null, 3));
   $$("a.back, a.m-back").forEach((a) => {
     coil(a.firstElementChild, "left", (e) => {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0 || reduceMotion) return;
