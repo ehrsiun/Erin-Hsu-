@@ -7,7 +7,7 @@ const crypto = require("crypto");
 const PAGES = new Set(["/", "/about", "/play", "/resume", "/work/gotgt", "/work/wild-font-finder", "/work/school-of-fish"]);
 const KINDS = new Set(["smile", "frown"]);
 const MAX_PER_PAGE = 5000;
-const MAX_PER_MINUTE = 40; // per visitor
+const MAX_PER_MINUTE = 150; // per visitor (a drag prints a trail of stamps)
 
 // Vercel names these after the prefix chosen when the store was connected (Erin's is "STAMPS_KEY").
 const env = (...names) => names.map((n) => process.env[n]).find(Boolean);

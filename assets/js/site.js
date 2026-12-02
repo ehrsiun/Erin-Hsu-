@@ -650,9 +650,30 @@
     document.documentElement.addEventListener("mouseleave", () => cur.classList.remove("on"));
     addEventListener("blur", () => cur.classList.remove("on"));
 
+    // stamping: press prints one, dragging keeps printing a trail along the path (gaps filled on fast moves)
+    let inkDown = false, lastX = 0, lastY = 0;
+    const GAP = () => 30 * SZ(); // stamps a little closer than their own width, so a drag reads as a chain
+    addEventListener("pointerdown", (e) => {
+      if (e.pointerType === "touch" || e.button !== 0 || mode === "ball" || e.target.closest?.(".picker")) return;
+      e.preventDefault(); // no text selection / image drag while printing
+      inkDown = true; lastX = e.pageX; lastY = e.pageY;
+      addStamp(mode, lastX, lastY);
+    }, true);
+    addEventListener("pointermove", (e) => {
+      if (!inkDown || mode === "ball") return;
+      const gap = GAP();
+      let dx = e.pageX - lastX, dy = e.pageY - lastY, dist = Math.hypot(dx, dy);
+      while (dist >= gap) {
+        lastX += (dx / dist) * gap; lastY += (dy / dist) * gap;
+        addStamp(mode, lastX, lastY);
+        dx = e.pageX - lastX; dy = e.pageY - lastY; dist = Math.hypot(dx, dy);
+      }
+    }, { passive: true });
+    const lift = () => (inkDown = false);
+    addEventListener("pointerup", lift); addEventListener("pointercancel", lift); addEventListener("blur", lift);
     addEventListener("click", (e) => {
       if (e.target.closest?.(".picker")) return;
-      if (mode !== "ball") { e.preventDefault(); e.stopPropagation(); addStamp(mode, e.pageX, e.pageY); return; }
+      if (mode !== "ball") { e.preventDefault(); e.stopPropagation(); return; } // already printed on press
       if (e.target.closest?.(SOON)) { e.preventDefault(); e.stopPropagation(); }
     }, true);
     addEventListener("keydown", (e) => { if (e.key === "Escape") setMode("ball"); });
